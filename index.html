@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://juniortrader.ai/">
 <meta name="description" content="Junior is an AI copilot for NinjaTrader 8 in development. Talk to your chart, get the indicators you describe, and a journal that fills itself from your fills. You make every call. Join the waitlist.">
 <meta property="og:title" content="Junior: talk to your chart">
-<meta property="og:description" content="An AI copilot for NinjaTrader 8, in development. It draws the indicators you describe, journals your trades from your fills, and holds you to your own plan. It never places orders.">
+<meta property="og:description" content="An AI copilot for NinjaTrader 8, in development. Describe an indicator and it builds it on your chart, journals your trades from your fills, and points out when a trade breaks your own plan. It never places orders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -119,8 +119,11 @@ svg text{font:13px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg
 .final .join input,.final .join select{color:#0e1217;background:#fff}
 .final .join .fine{color:#4d5866}
 .final button{background:#0e1217}
-footer{font-size:13px;color:var(--mute)}
-footer p+p{margin-top:8px}
+footer{font-size:15px;color:var(--ink);border-top:1px solid var(--line)}
+footer p{margin-top:8px;color:var(--ink)}
+footer h3{font-size:17px}
+.disc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:900px){.disc{grid-template-columns:minmax(0,1fr)}}
 footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 @media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.chat{border-left:0;border-top:1px solid var(--line)}.journal{grid-template-columns:minmax(0,1fr)}.journal>div+div{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:760px){.hero,.final .inner{grid-template-columns:minmax(0,1fr)}.hero{align-items:start}.feats,.faq{grid-template-columns:minmax(0,1fr)}.nots{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}.links a:not(.cta){display:none}}
@@ -151,8 +154,8 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
     <div class="hero">
       <div>
         <h1>Talk to your chart. Junior remembers how you trade.</h1>
-        <p class="pitch">Junior is an AI copilot for NinjaTrader&nbsp;8. Describe an indicator and it draws it on your chart. It journals every trade from your fills and learns your habits, so it can point out when you break your own rules and show how a setup compares with your own history. You make every call.</p>
-        <p class="status"><span class="dot" aria-hidden="true"></span>In development. Early access for NinjaTrader&nbsp;8 on Windows will open in waves.</p>
+        <p class="pitch">Junior is an AI copilot for NinjaTrader&nbsp;8. Describe an indicator in plain words and Junior builds it on your chart. It journals your trades from your fills, flags trades that break the plan you wrote, and can pull up past trades from your journal that look like today's setup. You make every call.</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>In development, and features may change. Early access for NinjaTrader&nbsp;8 on Windows opens in waves.</p>
       </div>
       <form class="join wl" id="waitlist" novalidate>
         <label for="wl-email-1">Get an early-access invite</label>
@@ -189,14 +192,14 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
         </div>
       </div>
     </figure>
-    <p class="sample">Illustration with made-up sample data. Not a real account, trade or result.</p>
+    <p class="sample">Illustration with made-up sample data, not a real account, trade or result. Hypothetical; futures trading involves substantial risk of loss. <a href="#disclosures">See risk and hypothetical-results disclosures.</a></p>
   </div>
 </section>
 
 <section class="band" id="how" style="padding-top:clamp(12px,2vw,32px)">
   <div class="wrap">
     <h2>One copilot beside your chart</h2>
-    <p class="lead">Junior runs next to NinjaTrader 8 and reads your chart through a small companion indicator. Everything it draws, logs or flags comes from your chart data and your own trades.</p>
+    <p class="lead">Junior runs next to NinjaTrader 8 and reads your chart through a small companion indicator. Its drawings, alerts and plan flags are calculated from your chart data and your own trades.</p>
     <div class="feats">
       <div class="feat">
         <svg viewBox="0 0 120 84" aria-hidden="true"><rect x="2" y="6" width="62" height="28" rx="8" fill="var(--panel)" stroke="var(--line)"/><path d="M14 34 L14 44 L24 34Z" fill="var(--panel)" stroke="var(--line)"/><rect x="10" y="15" width="40" height="4" rx="2" fill="var(--mute)"/><rect x="10" y="23" width="28" height="4" rx="2" fill="var(--mute)"/><path d="M6 76 C30 70 44 50 64 54 S98 40 116 30" fill="none" stroke="var(--jr)" stroke-width="3"/><path d="M6 80 C30 76 44 62 64 64 S98 54 116 46" fill="none" stroke="var(--mute)" stroke-width="1.5"/></svg>
@@ -208,7 +211,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       </div>
       <div class="feat">
         <svg viewBox="0 0 120 84" aria-hidden="true"><g fill="none" stroke-width="2.4"><path d="M6 16 l5 5 l9 -10" stroke="var(--up)"/><path d="M6 40 l5 5 l9 -10" stroke="var(--up)"/><path d="M8 60 l10 10 M18 60 l-10 10" stroke="var(--dn)"/></g><rect x="30" y="12" width="70" height="6" rx="3" fill="var(--mute)"/><rect x="30" y="36" width="56" height="6" rx="3" fill="var(--mute)"/><rect x="30" y="62" width="84" height="6" rx="3" fill="var(--dn)"/></svg>
-        <div><h3>Holds you to your own plan</h3><p>Write your plan once, in your own words. Junior points out when a trade breaks it: too many trades, a skipped stop, a fast re-entry after a loss.</p></div>
+        <div><h3>Checks trades against your plan</h3><p>Write your plan once, in your own words. Junior points out when a trade breaks it: too many trades, a skipped stop, a fast re-entry after a loss.</p></div>
       </div>
       <div class="feat">
         <svg viewBox="0 0 120 84" aria-hidden="true"><rect x="4" y="22" width="44" height="30" rx="3" fill="var(--jrsoft)" stroke="var(--jr)" stroke-width="1.6"/><rect x="72" y="18" width="44" height="34" rx="3" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M50 37 H70" stroke="var(--mute)" stroke-width="1.6"/><rect x="4" y="62" width="30" height="6" rx="3" fill="var(--jr)"/><rect x="72" y="62" width="30" height="6" rx="3" fill="var(--mute)"/></svg>
@@ -224,7 +227,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
     <p class="lead">Junior is a charting, alert and journaling tool. It is built to stay out of your trading decisions.</p>
     <div class="nots">
       <div class="not"><h3>It never touches your orders</h3><p>Junior never places, moves or cancels an order. Every trade is yours, entered by you in NinjaTrader.</p></div>
-      <div class="not"><h3>No signals, no predictions</h3><p>It doesn't tell you to buy or sell and it doesn't forecast price. It draws what you ask for and alerts on the conditions you set.</p></div>
+      <div class="not"><h3>No signals, no forecasts</h3><p>The version traders get won't tell you to buy or sell, and it won't forecast price. It draws what you ask for and alerts on the conditions you set.</p></div>
       <div class="not"><h3>No promises about results</h3><p>Futures trading is risky. Junior helps you see your own habits more clearly. What you do with that is up to you.</p></div>
     </div>
   </div>
@@ -236,8 +239,8 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
     <div class="faq">
       <div><h3>When can I use it?</h3><p>Early access opens in waves for NinjaTrader 8 on Windows. People on the waitlist get invites first.</p></div>
       <div><h3>What will it cost?</h3><p>Pricing isn't set yet. Waitlist members will hear about it first.</p></div>
-      <div><h3>Which charts does it work with?</h3><p>It's designed for any NinjaTrader 8 chart, on any instrument or timeframe. The first users will mostly be futures day traders.</p></div>
-      <div><h3>Where does the AI come in?</h3><p>Junior uses a large language model to understand what you type or say and turn it into chart drawings, alerts and journal notes. The lines, alerts and stats themselves are calculated from your chart data and your trades.</p></div>
+      <div><h3>Which charts does it work with?</h3><p>It's being built for standard NinjaTrader 8 charts, starting with futures such as ES and MES. The first users will mostly be futures day traders.</p></div>
+      <div><h3>Where does the AI come in?</h3><p>Junior uses a large language model to understand what you type or say and turn it into chart drawings, alerts and journal notes. The lines, alerts and stats themselves are calculated from your chart data and your trades. Your requests, and the chart and journal details needed to answer them, are sent to a third-party AI provider.</p></div>
       <div><h3>Is Junior made by NinjaTrader?</h3><p>No. Junior is an independent tool. It isn't affiliated with, endorsed by or sponsored by NinjaTrader.</p></div>
       <div><h3>Can I help shape it?</h3><p>Yes. Early-access users will be asked what to build next, starting with the waitlist.</p></div>
     </div>
@@ -270,12 +273,25 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
 </section>
 </main>
 
-<footer class="band">
+<footer class="band" id="disclosures">
   <div class="wrap">
     <div class="top"><a class="brand" href="#top" style="font-size:18px">Junior</a><span>&copy; 2026 Junior</span></div>
-    <p><b>Risk disclosure.</b> Futures trading involves substantial risk of loss and is not suitable for every investor. Junior is software for charting, alerts and journaling. It does not provide investment advice or trade recommendations, and it never places orders. Any illustration on this page uses sample data and is not a real trade or result.</p>
-    <p>NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC. Junior is not affiliated with, endorsed by or sponsored by NinjaTrader.</p>
-    <p>Your email is used only to send Junior launch news and early-access invites.</p>
+    <div class="disc">
+      <div>
+        <h3>Risk disclosure</h3>
+        <p>Futures trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one's financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past performance is not necessarily indicative of future results.</p>
+        <p>Junior is software for charting, alerts and journaling. It does not provide investment advice or trade recommendations, and it never places orders.</p>
+      </div>
+      <div>
+        <h3>Sample data and hypothetical results</h3>
+        <p>The chart, trade, journal entry and conversation on this page are made-up illustrations, not a real account or real trading. Hypothetical performance results have many inherent limitations. No representation is being made that any account will or is likely to achieve profits or losses similar to those shown; in fact, there are frequently sharp differences between hypothetical performance results and the actual results subsequently achieved. Hypothetical results are generally prepared with the benefit of hindsight, and hypothetical trading does not involve financial risk.</p>
+      </div>
+      <div>
+        <h3>Trademarks</h3>
+        <p>NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC. No NinjaTrader company has any affiliation with the owner, developer, or provider of the products or services described herein, or any interest, ownership or otherwise, in any such product or service, or endorses, recommends or approves any such product or service.</p>
+        <p>Your email is used only to send Junior launch news and early-access invites.</p>
+      </div>
+    </div>
   </div>
 </footer>
 
