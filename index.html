@@ -128,6 +128,31 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
 @media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.chat{border-left:0;border-top:1px solid var(--line)}.journal{grid-template-columns:minmax(0,1fr)}.journal>div+div{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:760px){.hero,.final .inner{grid-template-columns:minmax(0,1fr)}.hero{align-items:start}.feats,.faq{grid-template-columns:minmax(0,1fr)}.nots{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}.links a:not(.cta){display:none}}
 @media(max-width:420px){.feat{grid-template-columns:minmax(0,1fr)}.feat svg{width:110px;height:76px}}
+/* Chat-with-Junior demo */
+:root{--o2:light-dark(#b26a00,#f0b44c);--o3:light-dark(#7c3aed,#b794f6);--o4:light-dark(#c0267a,#f472b6)}
+.trylink{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:600;color:var(--jr);text-decoration:none;border:1px solid color-mix(in srgb,var(--jr) 40%,transparent);border-radius:999px;padding:9px 16px;background:var(--jrsoft)}
+.trylink:hover{text-decoration:underline}
+.dm{display:grid;grid-template-columns:minmax(0,1fr) 360px}
+.dm-chart{position:relative;min-height:440px;border-right:1px solid var(--line)}
+.dm-chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.dm-legend{position:absolute;left:10px;top:10px;right:80px;display:flex;flex-wrap:wrap;gap:6px;z-index:1;pointer-events:none}
+.dm-key{font-size:12.5px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 9px;display:inline-flex;align-items:center;gap:6px}
+.dm-key i{width:12px;height:3px;border-radius:2px;display:inline-block}
+.dm-side{display:flex;flex-direction:column;height:560px;background:var(--bg)}
+.dm-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.dm-log .b{max-width:94%}
+.dm-log .jb ul,.dm-log .jb ol{margin:6px 0 0;padding-left:20px}
+.dm-log .jb li{margin:3px 0}
+.dm-note{align-self:stretch;border:1px dashed color-mix(in srgb,var(--jr) 55%,transparent);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.45}
+.dm-note b{color:var(--jr)}
+.dm-typing{color:var(--mute)}
+.dm-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 4px;border-top:1px solid var(--line)}
+.dm-chip{font:500 13.5px/1.2 Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 11px;min-height:32px;cursor:pointer}
+.dm-chip:hover{border-color:var(--jr);color:var(--jr);filter:none}
+.dm-form{display:flex;gap:8px;padding:10px 14px 14px}
+.dm-form input{flex:1 1 auto;width:100%}
+.dm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:900px){.dm{grid-template-columns:minmax(0,1fr)}.dm-chart{border-right:0;border-bottom:1px solid var(--line);min-height:340px}.dm-side{height:auto}.dm-log{height:320px;flex:none}}
 </style>
 </head>
 <body>
@@ -139,6 +164,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
         Junior
       </a>
       <div class="links">
+        <a href="#demo">Try the demo</a>
         <a href="#how">How it works</a>
         <a href="#promise">What it won't do</a>
         <a href="#faq">FAQ</a>
@@ -156,6 +182,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
         <h1>Talk to your chart. Junior remembers how you trade.</h1>
         <p class="pitch">Junior is an AI copilot for NinjaTrader&nbsp;8. Describe an indicator in plain words and Junior builds it on your chart. It journals your trades from your fills, flags trades that break the plan you wrote, and can pull up past trades from your journal that look like today's setup. You make every call.</p>
         <p class="status"><span class="dot" aria-hidden="true"></span>In development, and features may change. Early access for NinjaTrader&nbsp;8 on Windows opens in waves.</p>
+        <a class="trylink" href="#demo">Chat with Junior now: try the demo</a>
       </div>
       <form class="join wl" id="waitlist" novalidate>
         <label for="wl-email-1">Get an early-access invite</label>
@@ -193,6 +220,29 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       </div>
     </figure>
     <p class="sample">Illustration with made-up sample data, not a real account, trade or result. Hypothetical; futures trading involves substantial risk of loss. <a href="#disclosures">See risk and hypothetical-results disclosures.</a></p>
+  </div>
+</section>
+
+<section class="band" id="demo" style="padding-top:clamp(12px,2vw,32px)">
+  <div class="wrap">
+    <h2>Chat with Junior now</h2>
+    <p class="lead">Try it on a sample session. Ask for an indicator, set an alert, or ask for a review of the day. This demo runs in your browser with scripted replies. The real Junior uses an AI model on your own NinjaTrader&nbsp;8 chart.</p>
+    <div class="win" style="margin-top:22px">
+      <div class="bar"><b>MES</b><span>5 minute</span><span class="pill">Demo</span><span style="margin-left:auto">Made-up sample session</span></div>
+      <div class="dm">
+        <div class="dm-chart"><div class="dm-legend" id="dmLegend" aria-hidden="true"></div><svg id="dmSvg" role="img" aria-label="Sample candlestick chart for the demo. Indicators you ask for are drawn here."></svg></div>
+        <div class="dm-side">
+          <div class="dm-log" id="dmLog" role="log" aria-live="polite" aria-label="Conversation with Junior (demo)"></div>
+          <div class="dm-chips" id="dmChips" aria-label="Suggestions"></div>
+          <form class="dm-form" id="dmForm" autocomplete="off">
+            <label for="dmIn" class="dm-sr">Message Junior (demo)</label>
+            <input id="dmIn" type="text" placeholder="Ask Junior about this chart" maxlength="200" enterkeyhint="send">
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <p class="sample">Demo with scripted replies and made-up sample data: not a real account, trade or result, and not a recommendation to buy or sell. Nothing you type leaves your browser. <a href="#disclosures">See risk and hypothetical-results disclosures.</a></p>
   </div>
 </section>
 
@@ -403,6 +453,414 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
   };
   const chartRO = new ResizeObserver(draw);
   chartRO.observe(svg);
+}
+</script>
+<script>
+{
+  /* "Chat with Junior now" demo. Scripted replies on a made-up MES session, all in the browser:
+     no AI, no network calls, nothing saved. Same rules as Junior: no buy or sell calls, no forecasts,
+     alerts are notifications, and decision questions get the trader's own plan back. */
+  const svg = document.getElementById("dmSvg");
+  if (svg) {
+    const logEl = document.getElementById("dmLog"), form = document.getElementById("dmForm"), input = document.getElementById("dmIn");
+    const chipsEl = document.getElementById("dmChips"), legendEl = document.getElementById("dmLegend"), sendBtn = form.querySelector("button");
+
+    /* ---------- made-up session: 78 five-minute bars, 8:30 to 3:00 CT ---------- */
+    let seed = 20261211;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const tick = v => Math.round(v * 4) / 4;
+    const N = 78, PDH = 5426.5, PDL = 5403.75;
+    const path = i => i < 6 ? 5412 + Math.sin(i * 1.7) * 2.2
+      : i < 10 ? 5413 + (i - 6) * 0.6
+      : i < 36 ? 5416 + (i - 10) * 0.62 + Math.sin(i * 0.8) * 1.4
+      : i < 54 ? 5432 - (i - 36) * 0.5 + Math.sin(i * 0.9) * 1.2
+      : i < 70 ? 5423 + Math.sin(i * 0.6) * 2
+      : 5423 - (i - 70) * 0.35 + Math.sin(i) * 0.8;
+    const bars = [];
+    {
+      let prev = 5411.5;
+      for (let i = 0; i < N; i++) {
+        const o = tick(prev + (rnd() - 0.5) * 0.75), c = tick(path(i) + (rnd() - 0.5) * 2.2);
+        const h = tick(Math.max(o, c) + rnd() * 1.5 + 0.25), l = tick(Math.min(o, c) - rnd() * 1.5 - 0.25);
+        const v = Math.round((i < 12 ? 9000 - i * 450 : i > 66 ? 3500 + (i - 66) * 500 : 3200) * (0.7 + rnd() * 0.6));
+        bars.push({ o, h, l, c, v }); prev = c;
+      }
+    }
+    const lastI = N - 1, last = bars[lastI], closes = bars.map(b => b.c);
+    const tOf = i => { const m = 510 + 5 * (i + 1), h = Math.floor(m / 60); return (h > 12 ? h - 12 : h) + ":" + String(m % 60).padStart(2, "0"); };
+    const fmt = v => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const pts = d => { const r = tick(Math.abs(d)); return r.toLocaleString("en-US", { maximumFractionDigits: 2 }) + (r === 1 ? " point" : " points"); };
+    const esc = s => s.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    const list = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+    const firstIdx = (from, test) => { for (let i = Math.max(0, from); i < N; i++) if (test(bars[i], i)) return i; return -1; };
+    const rel = (v, name) => { const d = last.c - v; return Math.abs(d) < 0.125 ? `right at ${name}` : `${pts(d)} ${d > 0 ? "above" : "below"} ${name}`; };
+
+    /* ---------- indicators ---------- */
+    const emaOf = p => { const k = 2 / (p + 1), o = []; closes.forEach((c, i) => o.push(i ? c * k + o[i - 1] * (1 - k) : c)); return o; };
+    const smaOf = p => closes.map((_, i) => i < p - 1 ? null : closes.slice(i - p + 1, i + 1).reduce((s, c) => s + c, 0) / p);
+    const atrOf = p => { const o = []; bars.forEach((b, i) => { const tr = i ? Math.max(b.h - b.l, Math.abs(b.h - bars[i - 1].c), Math.abs(b.l - bars[i - 1].c)) : b.h - b.l; o.push(i < p ? (i ? (o[i - 1] * i + tr) / (i + 1) : tr) : (o[i - 1] * (p - 1) + tr) / p); }); return o; };
+    const rsiOf = p => { const o = [null]; let ag = 0, al = 0; for (let i = 1; i < N; i++) { const ch = closes[i] - closes[i - 1], g = Math.max(ch, 0), l = Math.max(-ch, 0); if (i <= p) { ag += g / p; al += l / p; } else { ag = (ag * (p - 1) + g) / p; al = (al * (p - 1) + l) / p; } o.push(i < p ? null : al === 0 ? 100 : 100 - 100 / (1 + ag / al)); } return o; };
+    const VWAP = (() => { let pv = 0, vv = 0; return bars.map(b => { pv += (b.h + b.l + b.c) / 3 * b.v; vv += b.v; return pv / vv; }); })();
+    const orOf = n => { const s = bars.slice(0, n); return { hi: Math.max(...s.map(b => b.h)), lo: Math.min(...s.map(b => b.l)) }; };
+    const OR30 = orOf(6);
+    const orBreak = firstIdx(6, b => b.c > OR30.hi || b.c < OR30.lo);
+    const crossings = (a, b) => { const out = []; for (let i = 6; i < N; i++) { if (a[i] == null || b[i] == null || a[i - 1] == null || b[i - 1] == null) continue; const s0 = a[i - 1] - b[i - 1], s1 = a[i] - b[i]; if (s0 <= 0 && s1 > 0) out.push([i, "above"]); else if (s0 >= 0 && s1 < 0) out.push([i, "below"]); } return out; };
+
+    /* sample journal for the review: made-up trades, checked against a made-up plan */
+    const t1 = (orBreak < 0 ? 8 : orBreak) + 1;
+    let t2 = firstIdx(t1 + 12, (b, i) => b.l <= VWAP[i] && b.c > VWAP[i]);
+    if (t2 < 0 || t2 > 62) t2 = 44;
+    const TRADES = [{ n: 1, i: t1, out: t1 + 10 }, { n: 2, i: t2, out: t2 + 3 }, { n: 3, i: t2 + 4, out: t2 + 8 }];
+
+    /* ---------- what's on the chart ---------- */
+    const PAL = [["var(--jr)", "blue"], ["var(--o2)", "amber"], ["var(--o3)", "purple"], ["var(--o4)", "pink"]];
+    let pal = 0;
+    const nextColor = () => {
+      const used = new Set([...S.lines, ...S.bands, ...S.hlines].map(o => o.color));
+      return PAL.find(c => !used.has(c[0])) || PAL[pal++ % PAL.length];
+    };
+    const fresh = () => ({ lines: [], bands: [], boxes: [], hlines: [], rsi: null, nums: false, trades: false });
+    let S = fresh(), awaitNote = false, offerRule = false;
+
+    const draw = () => {
+      const W = svg.clientWidth, H = svg.clientHeight;
+      if (!W || !H) return;
+      const L = 10, R = W < 520 ? 66 : 72, T = 44, B = 26, gap = S.rsi ? 16 : 0, rH = S.rsi ? Math.round((H - T - B) * 0.27) : 0, pH = H - T - B - rH - gap;
+      let lo = Infinity, hi = -Infinity;
+      const take = v => { if (v !== null && v !== undefined && isFinite(v)) { if (v < lo) lo = v; if (v > hi) hi = v; } };
+      bars.forEach(b => { take(b.h); take(b.l); });
+      S.lines.forEach(o => o.data.forEach(take)); S.bands.forEach(o => { o.up.forEach(take); o.lo.forEach(take); }); S.hlines.forEach(o => take(o.price));
+      const pad = (hi - lo) * 0.05 + 0.5; lo -= pad; hi += pad;
+      const bw = (W - L - R) / N, x = i => L + (i + 0.5) * bw, y = p => T + (hi - p) / (hi - lo) * pH, f = v => v.toFixed(1);
+      const pts2 = (arr, yf) => arr.map((v, i) => v === null ? null : f(x(i)) + "," + f(yf(v))).filter(Boolean);
+      let out = "";
+      const raw = (hi - lo) / Math.max(3, pH / 46), step = [1, 2.5, 5, 10, 25, 50, 100].find(s => s >= raw) || 250;
+      for (let p = Math.ceil(lo / step) * step; p <= hi; p += step) out += `<line class="grid" x1="${L}" x2="${W - R}" y1="${f(y(p))}" y2="${f(y(p))}"/><text class="ax" x="${W - R + 8}" y="${f(y(p) + 4)}">${fmt(p).replace(/\.00$/, "")}</text>`;
+      for (let i = 0; i < N; i++) { const m = 510 + 5 * (i + 1); if (m % 60 === 0 && (W >= 560 || (m / 60) % 2 === 0)) out += `<text class="ax" x="${f(x(i))}" y="${H - 8}" text-anchor="middle">${tOf(i)}</text>`; }
+      S.boxes.forEach(o => {
+        const x1 = x(o.n - 1) + bw / 2;
+        out += `<rect x="${L}" y="${f(y(o.hi))}" width="${f(x1 - L)}" height="${f(y(o.lo) - y(o.hi))}" style="fill:var(--jrsoft);stroke:var(--jr)" stroke-width="1.2"/>`;
+        out += `<line x1="${f(x1)}" x2="${W - R}" y1="${f(y(o.hi))}" y2="${f(y(o.hi))}" style="stroke:var(--jr)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="${W - R - 6}" y="${f(y(o.hi) - 6)}" text-anchor="end" style="fill:var(--jr)">OR high ${fmt(o.hi)}</text>`;
+        out += `<line x1="${f(x1)}" x2="${W - R}" y1="${f(y(o.lo))}" y2="${f(y(o.lo))}" style="stroke:var(--jr)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="${W - R - 6}" y="${f(y(o.lo) + 16)}" text-anchor="end" style="fill:var(--jr)">OR low ${fmt(o.lo)}</text>`;
+      });
+      S.bands.forEach(o => { const up = pts2(o.up, y), dn = pts2(o.lo, y).reverse(); out += `<polygon points="${up.join(" ")} ${dn.join(" ")}" style="fill:${o.color}" opacity=".12"/>`; });
+      S.hlines.forEach(o => out += `<line x1="${L}" x2="${W - R}" y1="${f(y(o.price))}" y2="${f(y(o.price))}" style="stroke:${o.color}" stroke-width="1.4" stroke-dasharray="6 4"/><text x="${L + 4}" y="${f(y(o.price) - 6)}" style="fill:${o.color}">${o.label}</text>`);
+      const cw = Math.max(1.6, bw * 0.62);
+      bars.forEach((b, i) => {
+        const cls = b.c >= b.o ? "up" : "dn", top = y(Math.max(b.o, b.c)), hgt = Math.max(1, Math.abs(y(b.o) - y(b.c)));
+        out += `<line class="s-${cls}" stroke-width="1.2" x1="${f(x(i))}" x2="${f(x(i))}" y1="${f(y(b.h))}" y2="${f(y(b.l))}"/><rect class="c-${cls}" x="${f(x(i) - cw / 2)}" y="${f(top)}" width="${f(cw)}" height="${f(hgt)}"/>`;
+      });
+      S.bands.forEach(o => {
+        out += `<polyline points="${pts2(o.up, y).join(" ")}" style="fill:none;stroke:${o.color}" stroke-width="1.8"/><polyline points="${pts2(o.lo, y).join(" ")}" style="fill:none;stroke:${o.color}" stroke-width="${o.loW || 1.8}"/>`;
+        if (o.mid) out += `<polyline points="${pts2(o.mid, y).join(" ")}" style="fill:none;stroke:${o.color}" stroke-width="1.1" stroke-dasharray="4 3"/>`;
+      });
+      S.lines.forEach(o => out += `<polyline points="${pts2(o.data, y).join(" ")}" style="fill:none;stroke:${o.color}" stroke-width="2"${o.dash ? ` stroke-dasharray="${o.dash}"` : ""}/>`);
+      if (S.nums) bars.forEach((b, i) => { if (i === 0 || (i + 1) % 3 === 0) out += `<text class="ax" style="font-size:10.5px" x="${f(x(i))}" y="${f(y(b.l) + 13)}" text-anchor="middle">${i + 1}</text>`; });
+      if (S.trades) TRADES.forEach(t => {
+        const xi = x(t.i), yi = y(bars[t.i].l) + 5, xo = x(t.out), yo = y(bars[t.out].h) - 9;
+        out += `<path d="M${f(xi)} ${f(yi)} l5 9 h-10z" class="ink"/><text class="ink" style="font-size:11px" x="${f(xi)}" y="${f(yi + 22)}" text-anchor="middle">${t.n}</text>`;
+        out += `<path d="M${f(xo - 4)} ${f(yo - 4)} l8 8 m0 -8 l-8 8" style="stroke:var(--ink)" stroke-width="1.8"/>`;
+      });
+      if (S.rsi) {
+        const top = T + pH + gap, yr = v => top + (100 - v) / 100 * rH;
+        out += `<rect x="${L}" y="${top}" width="${W - R - L}" height="${rH}" style="fill:none;stroke:var(--line)"/>`;
+        [70, 30].forEach(v => out += `<line class="grid" x1="${L}" x2="${W - R}" y1="${f(yr(v))}" y2="${f(yr(v))}" stroke-dasharray="4 3"/><text class="ax" x="${W - R + 8}" y="${f(yr(v) + 4)}">${v}</text>`);
+        out += `<polyline points="${pts2(S.rsi.data, yr).join(" ")}" style="fill:none;stroke:${S.rsi.color}" stroke-width="1.8"/><text x="${L + 6}" y="${top + 15}" style="fill:${S.rsi.color}">RSI ${S.rsi.p}</text>`;
+      }
+      const ly = y(last.c);
+      out += `<rect class="tag" x="${W - R + 2}" y="${f(ly - 10)}" width="${R - 4}" height="20" rx="4"/><text class="tagt" x="${W - R + 8}" y="${f(ly + 4)}">${fmt(last.c)}</text>`;
+      svg.innerHTML = out;
+    };
+    const legend = () => {
+      const items = [...S.lines.map(o => [o.label, o.color]), ...S.bands.map(o => [o.label, o.color]), ...S.boxes.map(o => [o.label, "var(--jr)"]), ...S.hlines.map(o => [o.label.replace(/ [\d,.]+$/, ""), o.color]), ...(S.rsi ? [["RSI " + S.rsi.p, S.rsi.color]] : [])];
+      legendEl.innerHTML = items.map(([t, c]) => `<span class="dm-key"><i style="background:${c}"></i>${t}</span>`).join("");
+    };
+
+    /* ---------- alerts: notifications, replayed on the sample session ---------- */
+    const wantsAlert = q => /\b(alert|tell me|notify|let me know|ping me|warn me|heads up|text me)\b/.test(q);
+    const modeOf = (q, dflt) => /\b(close[sd]?|closing|break[s]?|breaking|cross(es|ing)?|goes|go|get[s]?|trades?)\s+(above|over|through)\b|\bbreak(s|ing)? out\b/.test(q) ? "above"
+      : /\b(close[sd]?|closing|break[s]?|breaking|cross(es|ing)?|goes|go|get[s]?|trades?|drops?|falls?)\s+(below|under)\b|\bbreak(s|ing)? down\b/.test(q) ? "below"
+      : /\b(touch(es)?|hits?|tags?|reach(es)?|tests?)\b/.test(q) ? "touch" : dflt;
+    const valAt = (s, i) => typeof s === "number" ? s : s[i];
+    const hits = (s, mode, from, every) => {
+      const out = [];
+      for (let i = Math.max(1, from); i < N; i++) {
+        const v = valAt(s, i), pv = valAt(s, i - 1), b = bars[i], p = bars[i - 1];
+        if (v == null || pv == null) continue;
+        const hit = mode === "above" ? b.c > v && p.c <= pv : mode === "below" ? b.c < v && p.c >= pv : b.l <= v && b.h >= v && !(p.l <= pv && p.h >= pv);
+        if (hit) { out.push(i); if (!every) break; }
+      }
+      return out;
+    };
+    const alertFor = (q, s, name, dflt, from) => {
+      const mode = modeOf(q, dflt), every = /\b(every time|each time|always|every)\b/.test(q);
+      const verb = mode === "above" ? "closes above" : mode === "below" ? "closes below" : "touches";
+      const found = hits(s, mode, from || 6, every).slice(0, 4);
+      const html = ` ${every ? "Repeating alert set" : "Alert set"}: I'll notify you ${every ? "each time" : "once"} a 5-minute bar ${verb} ${name}. ` +
+        (!found.length ? "That didn't happen on this sample session." : found.length === 1 ? `On this sample session that ${every ? "happened once, at" : "first happened at"} ${tOf(found[0])}.` : `On this sample session that happened at ${list(found.map(tOf))}.`);
+      const notes = found.map(i => `<b>Alert, ${tOf(i)}</b> MES ${mode === "above" ? "closed above" : mode === "below" ? "closed below" : "touched"} ${name}${name === fmt(valAt(s, i)) ? "" : ` (${fmt(valAt(s, i))})`}${mode === "touch" ? "" : " at " + fmt(bars[i].c)}. Sample-session replay.`);
+      return { html, notes };
+    };
+
+    /* ---------- replies ---------- */
+    const help = () => ({ html: `In this demo I can draw moving averages ("add a 9 and 21 EMA"), VWAP, RSI, Bollinger Bands, an ATR band, yesterday's high and low, bar numbers, the opening range and price levels. I can set alerts ("tell me when price touches VWAP"), review the day, and show what your own plan says when you ask "should I buy?". The real Junior understands plain English through an AI model and works on your own NinjaTrader 8 chart.` });
+    const fallback = () => ({ html: `This demo only knows a few requests, so I didn't catch that. Try one of the suggestions below, or ask "what can you do?". The real Junior uses an AI model and understands plain English.` });
+    const clearAll = () => { S = fresh(); pal = 0; return { html: "Cleared. The chart is back to plain candles." }; };
+    const busyChart = () => S.lines.length + S.bands.length >= 6;
+
+    const removeSome = q => {
+      const gone = [], nums = (q.match(/\b\d{1,3}\b/g) || []).map(Number);
+      const drop = (arr, test) => arr.filter(o => { if (test(o)) { gone.push(o.label); return false; } return true; });
+      if (/\b(ema|sma|moving averages?|ma|averages?)\b/.test(q)) S.lines = drop(S.lines, o => (o.kind === "ema" || o.kind === "sma") && (!nums.length || nums.includes(o.p)) && (!/\bema\b/.test(q) || o.kind === "ema") && (!/\bsma\b/.test(q) || o.kind === "sma"));
+      if (/\bvwap\b/.test(q)) S.lines = drop(S.lines, o => o.kind === "vwap");
+      if (/\b(bollinger|bb)\b/.test(q)) S.bands = drop(S.bands, o => o.kind === "boll");
+      if (/\b(atr|keltner)\b/.test(q)) S.bands = drop(S.bands, o => o.kind === "atr");
+      if (/\bbands?\b/.test(q) && !/\b(bollinger|bb|atr|keltner)\b/.test(q)) S.bands = drop(S.bands, () => true);
+      if (/\brsi\b/.test(q) && S.rsi) { gone.push("RSI " + S.rsi.p); S.rsi = null; }
+      if (/\b(opening range|range|box)\b/.test(q)) S.boxes = drop(S.boxes, () => true);
+      if (/\b(levels?|yesterday'?s?|pdh|pdl|prior day|horizontal)\b/.test(q) || (/\blines?\b/.test(q) && !gone.length)) S.hlines = drop(S.hlines, () => true);
+      if (/\b(numbers?|count|counter)\b/.test(q) && S.nums) { S.nums = false; gone.push("bar numbers"); }
+      if (/\b(trades?|markers?|marks|fills?)\b/.test(q) && S.trades) { S.trades = false; gone.push("trade marks"); }
+      return { html: gone.length ? `Removed ${list(gone)}.` : `I don't see that on the chart right now. Say "clear the chart" to remove everything.` };
+    };
+
+    const mirror = q => {
+      if (/\b(sell|short|puts?)\b/.test(q) && !/\b(buy|long|calls?)\b/.test(q)) {
+        offerRule = true;
+        return { html: "That call is yours. I don't give buy or sell calls. We have no rule for shorts in your plan yet. Want to set one? I'll track how it does and flag it the next time it shows up." };
+      }
+      if (/\b(exit|get out|close (it|the trade|my)|hold|move (my |the )?stop|take profit|cover|scale)\b/.test(q)) {
+        return { html: "That call is yours. In this demo you're flat, so there's no open trade to manage. In the app I'd show your plan's stop and target for the trade you're in, and how you've handled exits like it before." };
+      }
+      const v = VWAP[lastI], touched = last.l <= v && last.h >= v && last.c > v;
+      return { html: `That call is yours. I don't give buy or sell calls. Here's what your own plan says (sample plan):<ul>` +
+        `<li>Opening-range breakout: ${orBreak >= 0 ? `the first 5-minute close outside the range came at ${tOf(orBreak)}, so it isn't a fresh trigger now.` : "price hasn't closed outside the opening range, so this setup's conditions aren't met."}</li>` +
+        `<li>VWAP pullback (a dip to VWAP that closes back above it): ${touched ? `the last bar did that, so this setup's conditions are met. Your plan puts the stop below the signal bar, at ${fmt(last.l - 0.25)}.` : `the 3:00 close is ${rel(v, "VWAP")}${last.c > v ? " and the bar didn't touch it" : ""}, so this setup's conditions aren't met.`}</li>` +
+        `<li>Your sample journal shows 3 trades today, and your plan says 3 max.</li></ul>` };
+    };
+
+    const review = () => {
+      let hiI = 0, loI = 0;
+      bars.forEach((b, i) => { if (b.h > bars[hiI].h) hiI = i; if (b.l < bars[loI].l) loI = i; });
+      const o = bars[0].o, c = last.c, hiP = bars[hiI].h, loP = bars[loI].l, rng = hiP - loP, net = c - o;
+      const above = bars.filter((b, i) => b.c > VWAP[i]).length;
+      const crosses = bars.reduce((n, b, i) => n + (i && (b.c > VWAP[i]) !== (bars[i - 1].c > VWAP[i - 1]) ? 1 : 0), 0);
+      const pdhI = firstIdx(0, b => b.h > PDH);
+      const shape = hiI < N * 0.65 && c < hiP - rng * 0.3 ? `It trended up from the open, made its high at ${tOf(hiI)}, then pulled back and went sideways into the close.`
+        : net > rng * 0.5 ? "It trended up most of the day and closed near the high." : net < -rng * 0.5 ? "It sold off most of the day and closed near the low." : "It chopped around in a range most of the day.";
+      S.trades = true;
+      if (!S.lines.some(l => l.kind === "vwap") && !busyChart()) S.lines.push({ kind: "vwap", label: "VWAP", color: "var(--ink)", dash: "6 4", data: VWAP });
+      awaitNote = true;
+      return { html: `Here's the sample session:<ul>` +
+        `<li>Open ${fmt(o)}, close ${fmt(c)}, ${net >= 0 ? "up" : "down"} ${pts(net)}. High ${fmt(hiP)} at ${tOf(hiI)}, low ${fmt(loP)} at ${tOf(loI)}, a range of ${pts(rng)}.</li>` +
+        `<li>${shape}</li>` +
+        (orBreak >= 0 ? `<li>The opening range (8:30 to 9:00) was ${fmt(OR30.lo)} to ${fmt(OR30.hi)}. The first close outside it was the ${tOf(orBreak)} bar, ${bars[orBreak].c > OR30.hi ? "above" : "below"}.</li>` : "") +
+        `<li>Price closed above VWAP on ${above} of ${N} bars and crossed it ${crosses} times.${pdhI >= 0 ? ` It traded above yesterday's high (${fmt(PDH)}) at ${tOf(pdhI)}.` : ""}</li></ul>` +
+        `Your trades from the sample journal, checked against your plan (sample: opening-range breakouts and VWAP pullbacks, 3 trades max, a 10-minute pause after any exit):<ol>` +
+        `<li>${tOf(TRADES[0].i)} long, opening-range breakout. Followed your plan.</li>` +
+        `<li>${tOf(TRADES[1].i)} long, pullback to VWAP. Followed your plan.</li>` +
+        `<li>${tOf(TRADES[2].i)} long, 5 minutes after you exited trade 2. <span class="flag">Inside your 10-minute pause.</span></li></ol>` +
+        `Plan check: 2 of 3 trades followed your plan. What was going on before trade 3? I'll add it to your journal.` };
+    };
+
+    const openingRange = q => {
+      const n = /\b(15|fifteen)\b/.test(q) ? 3 : /\b(60|sixty|hour|initial balance|ib)\b/.test(q) ? 12 : 6, o = orOf(n);
+      S.boxes = [{ label: `Opening range ${n * 5} min`, n, hi: o.hi, lo: o.lo }];
+      let html = `Done. Opening range 8:30 to ${tOf(n - 1)}: high ${fmt(o.hi)}, low ${fmt(o.lo)}, ${pts(o.hi - o.lo)} tall.`;
+      const notes = [];
+      if (wantsAlert(q) || /\bbreak/.test(q)) {
+        const m = modeOf(q, "out"), i = firstIdx(n, b => m === "below" ? b.c < o.lo : m === "above" ? b.c > o.hi : b.c > o.hi || b.c < o.lo);
+        html += ` Alert set: I'll notify you once on the first 5-minute close ${m === "above" ? "above the high" : m === "below" ? "below the low" : "outside it"}. `;
+        if (i < 0) html += "That didn't happen on this sample session.";
+        else {
+          const up = bars[i].c > o.hi;
+          html += `On this sample session that was the ${tOf(i)} bar, ${up ? "above the high" : "below the low"}.`;
+          notes.push(`<b>Alert, ${tOf(i)}</b> MES closed ${up ? "above the opening-range high" : "below the opening-range low"} (${fmt(up ? o.hi : o.lo)}) at ${fmt(bars[i].c)}. Sample-session replay.`);
+        }
+      }
+      return { html, notes };
+    };
+
+    const priorDay = q => {
+      S.hlines = S.hlines.filter(o => o.key !== "pdh" && o.key !== "pdl");
+      S.hlines.push({ key: "pdh", label: "Yesterday's high " + fmt(PDH), price: PDH, color: "var(--mute)" }, { key: "pdl", label: "Yesterday's low " + fmt(PDL), price: PDL, color: "var(--mute)" });
+      const hI = firstIdx(0, b => b.h > PDH), lI = firstIdx(0, b => b.l < PDL);
+      let html = `Done. Yesterday's high (${fmt(PDH)}) and low (${fmt(PDL)}) are the gray dashed lines. ` + (hI >= 0 ? `Price first traded above yesterday's high at ${tOf(hI)}.` : "Price stayed below yesterday's high all session.") + (lI >= 0 ? ` It traded below yesterday's low at ${tOf(lI)}.` : " It never got down to yesterday's low.");
+      let notes = [];
+      if (wantsAlert(q)) {
+        const low = /\blow\b/.test(q) && !/\bhigh\b/.test(q), a = alertFor(q, low ? PDL : PDH, low ? "yesterday's low" : "yesterday's high", low ? "below" : "above", 1);
+        html += a.html; notes = a.notes;
+      }
+      return { html, notes };
+    };
+
+    const indicators = (raw, q) => {
+      let q2 = q.replace(/\d+\s*(min|minute|minutes|mins)\b/g, " ");
+      const added = [], facts = [], notes = [], skipped = [];
+      let alertTarget = null;
+      const addLine = (kind, p, data, label, prose, dash, fixedColor) => {
+        if (S.lines.some(o => o.kind === kind && o.p === p)) { facts.push(`The ${prose} is already on the chart.`); return null; }
+        if (busyChart()) { skipped.push(prose); return null; }
+        const [color, cname] = fixedColor || nextColor();
+        const o = { kind, p, data, label, color, dash }; S.lines.push(o);
+        added.push(`the ${prose} ${fixedColor ? "as a dashed line" : "in " + cname}`);
+        return o;
+      };
+      /* RSI */
+      const rsiM = q2.match(/\brsi\s*\(?\s*(\d{1,2})\b|\b(\d{1,2})\s*(?:-?\s*period\s*)?rsi\b|\brsi\b/);
+      if (rsiM) {
+        const p = Math.min(50, Math.max(2, +(rsiM[1] || rsiM[2] || 14))), data = rsiOf(p), color = "var(--o3)";
+        S.rsi = { p, data, color }; q2 = q2.replace(rsiM[0], " ");
+        added.push(`RSI ${p} in the lower panel, with 70 and 30 marked`);
+        facts.push(`RSI reads ${data[lastI].toFixed(1)} at the 3:00 close.`);
+      }
+      /* ATR band or Keltner channel */
+      if (/\b(atr|keltner)\b/.test(q2)) {
+        const kelt = /keltner/.test(q2), words = { one: 1, a: 1, an: 1, two: 2, three: 3, half: 0.5, "a half": 0.5 };
+        const km = q2.match(/(\d+(?:\.\d+)?|one|two|three|half|an?)\s*(?:x\s*)?atrs?\b/), k = kelt ? 2 : km ? (words[km[1]] || parseFloat(km[1]) || 1) : 1;
+        const em = q2.match(/\b(\d{1,3})\s*(?:-?\s*period\s*)?ema\b|\bema\s*(\d{1,3})\b/), p = Math.min(60, Math.max(2, +(em ? (em[1] || em[2]) : 20)));
+        const both = kelt || /\b(around|either side|both|channel|envelope|above and below)\b/.test(q2), below = !both && /\bbelow\b/.test(q2);
+        const e = emaOf(p), a = atrOf(14), upS = e.map((v, i) => below ? v : v + k * a[i]), loS = e.map((v, i) => both || below ? v - k * a[i] : v);
+        if (busyChart()) skipped.push("ATR band");
+        else {
+          const [color, cname] = nextColor(), sign = both ? "±" : below ? "−" : "+";
+          S.bands.push({ kind: "atr", label: `EMA ${p} ${sign} ${k} ATR`, color, up: upS, lo: loS, mid: both ? e : null, loW: both ? 1.8 : 1.2 });
+          added.push(`${both ? (kelt ? "a Keltner channel" : "a channel") : "a band"} in ${cname}: the ${p} EMA ${both ? "plus and minus" : below ? "minus" : "plus"} ${k} ATR (14)`);
+          alertTarget = { s: below ? loS : upS, name: below ? "the band" : both ? "the upper band" : "the band", dflt: below ? "below" : "above" };
+        }
+        q2 = q2.replace(/(\d+(?:\.\d+)?|one|two|three|half|an?)?\s*(x\s*)?atrs?\b|keltner( channels?)?|\b\d{1,3}\s*(-?\s*period\s*)?ema\b|\bema\s*\d{0,3}\b/g, " ");
+      }
+      /* Bollinger Bands */
+      if (/\b(bollinger|bb|bbands?)\b/.test(q2) || (/\bbands?\b/.test(q2) && !/\b(atr|keltner)\b/.test(q))) {
+        const pm = q2.match(/(?:bollinger|bb)\D{0,12}?(\d{1,2})\b/), sm = q2.match(/(\d(?:\.\d)?)\s*(?:std|standard dev\w*|sd|sigma|deviations?)\b/);
+        const p = Math.min(50, Math.max(5, +(pm ? pm[1] : 20))), k = sm ? parseFloat(sm[1]) : 2;
+        if (S.bands.some(o => o.kind === "boll" && o.p === p)) facts.push("The Bollinger Bands are already on the chart.");
+        else if (busyChart()) skipped.push("Bollinger Bands");
+        else {
+          const mid = smaOf(p), sd = closes.map((_, i) => mid[i] === null ? null : Math.sqrt(closes.slice(i - p + 1, i + 1).reduce((s, c) => s + (c - mid[i]) ** 2, 0) / p));
+          const up = mid.map((v, i) => v === null ? null : v + k * sd[i]), lo = mid.map((v, i) => v === null ? null : v - k * sd[i]), [color, cname] = nextColor();
+          S.bands.push({ kind: "boll", p, label: `Bollinger ${p}, ${k}`, color, up, lo, mid });
+          added.push(`Bollinger Bands (${p}, ${k}) in ${cname}`);
+          facts.push(`The 3:00 close is ${last.c > up[lastI] ? "above the upper band" : last.c < lo[lastI] ? "below the lower band" : "inside the bands"}.`);
+          alertTarget = alertTarget || { s: /\b(lower|below|bottom)\b/.test(q) ? lo : up, name: /\b(lower|below|bottom)\b/.test(q) ? "the lower band" : "the upper band", dflt: /\b(lower|below|bottom)\b/.test(q) ? "below" : "above" };
+        }
+        q2 = q2.replace(/\b(bollinger|bb|bbands?)\b(\s*bands?)?(\s*\(?\d{1,2}\)?)?(\s*,?\s*\d(\.\d)?)?|\bbands?\b|(\d(?:\.\d)?)\s*(std|standard dev\w*|sd|sigma|deviations?)\b/g, " ");
+      }
+      /* VWAP */
+      if (/\bvwap\b/.test(q2)) {
+        const o = addLine("vwap", 0, VWAP, "VWAP", "VWAP", "6 4", ["var(--ink)", "dashed"]);
+        const cr = closes.reduce((n, c, i) => n + (i && (c > VWAP[i]) !== (closes[i - 1] > VWAP[i - 1]) ? 1 : 0), 0);
+        if (o) facts.push(`The 3:00 close is ${rel(VWAP[lastI], "VWAP")}, and price crossed it ${cr} times today.`);
+        alertTarget = alertTarget || { s: VWAP, name: "VWAP", dflt: "touch" };
+        q2 = q2.replace(/\bvwap\b/g, " ");
+      }
+      /* moving averages */
+      if (/\b(ema|sma|exponential|simple|ma|mas|moving averages?|averages?)\b/.test(q2)) {
+        /* "ema 50 and sma 10", "9 and 21 ema", "20 ema", "moving average": pair each number with its own type when it has one */
+        const pairs = [];
+        const rest = q2.replace(/\b(ema|sma)\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:-?\s*period\s*)?(ema|sma|ma)\b/g, (m, k1, n1, n2, k2) => { pairs.push([(k1 || k2) === "ema" ? "ema" : "sma", +(n1 || n2)]); return " "; });
+        const dflt = pairs.length ? pairs[pairs.length - 1][0] : /\b(sma|simple|ma|mas)\b/.test(q2) && !/\b(ema|exponential)\b/.test(q2) ? "sma" : "ema";
+        (rest.match(/\b\d{1,3}\b/g) || []).forEach(n => pairs.push([dflt, +n]));
+        if (!pairs.length) (/\bcross/.test(q2) ? [9, 21] : [20]).forEach(n => pairs.push([dflt, n]));
+        const made = [], seen = new Set();
+        pairs.filter(([k, p]) => !seen.has(k + p) && seen.add(k + p)).sort((a, b) => a[1] - b[1]).slice(0, 4).forEach(([kind, p]) => {
+          if (p < 2 || p > 70) { facts.push(`This sample session only has ${N} bars, so I can draw periods from 2 to 70 here. Your real chart has the history for longer ones.`); return; }
+          const data = kind === "sma" ? smaOf(p) : emaOf(p);
+          const o = addLine(kind, p, data, `${kind.toUpperCase()} ${p}`, `${p} ${kind.toUpperCase()}`);
+          if (o) made.push(o);
+        });
+        if (made.length === 1 && !alertTarget) facts.push(`The 3:00 close is ${rel(made[0].data[lastI], "it")}.`);
+        const mas = S.lines.filter(o => o.kind === "ema" || o.kind === "sma").sort((a, b) => a.p - b.p);
+        if ((made.length >= 2 || /\bcross/.test(q)) && mas.length >= 2) {
+          const [fa, sl] = made.length >= 2 ? made.slice().sort((a, b) => a.p - b.p) : mas, cx = crossings(fa.data, sl.data).slice(0, 4);
+          facts.push(cx.length ? `The ${fa.p} crossed ${list(cx.map(([i, d]) => `${d} the ${sl.p} at ${tOf(i)}`))}.` : `The ${fa.p} and ${sl.p} didn't cross after the first half hour.`);
+        }
+        if (made.length && !alertTarget) alertTarget = { s: made[0].data, name: "the " + made[0].p + " " + made[0].kind.toUpperCase(), dflt: "touch" };
+      }
+      /* asked for but not in this demo */
+      const fullApp = (q.match(/\b(macd|stochastics?|stoch|volume)\b/g) || []).map(w => w.startsWith("stoch") ? "stochastics" : w === "macd" ? "MACD" : "volume");
+      const other = (q.match(/\b(ichimoku|fib|fibonacci|pivots?|supertrend|parabolic|sar|adx|cci|obv|heikin|renko|market profile|volume profile)\b/g) || []);
+      if (!added.length && !facts.length && !fullApp.length && !other.length && !skipped.length) return null;
+      let html = added.length ? `Done. I added ${list(added)}. ` : "";
+      html += facts.join(" ");
+      if (skipped.length) html += ` The chart's getting busy, so I left off ${list(skipped)}. Remove something first ("remove the VWAP") and ask again.`;
+      if (fullApp.length) html += ` ${list([...new Set(fullApp)])} ${fullApp.length > 1 ? "aren't" : "isn't"} in this short demo, but the app draws ${fullApp.length > 1 ? "them" : "it"} in a lower panel.`;
+      if (other.length) html += ` ${list([...new Set(other)].map(w => w.charAt(0).toUpperCase() + w.slice(1)))} ${other.length > 1 ? "aren't" : "isn't"} in this demo.`;
+      if (wantsAlert(q) && alertTarget) { const a = alertFor(q, alertTarget.s, alertTarget.name, alertTarget.dflt, 6); html += a.html; notes.push(...a.notes); }
+      return { html: html.trim(), notes };
+    };
+
+    const levelOf = q => { const m = q.replace(/(\d),(\d{3})/g, "$1$2").match(/\b(\d{4}(?:\.\d{1,2})?)\b/); return m ? tick(parseFloat(m[1])) : null; };
+
+    const respond = raw => {
+      const q = raw.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+      if (offerRule && /^(yes|yeah|yep|sure|ok|okay|y|please|let's|lets)\b/.test(q)) {
+        offerRule = false;
+        return { html: `In the app you'd describe it in your own words, like "short a 5-minute close below the opening-range low, stop above the signal bar", and I'd watch for it from then on. This demo can't save rules, but that's how it works.` };
+      }
+      if (/\bsignals?\b/.test(q) && !/\bshould\b/.test(q)) return { html: "No. Junior doesn't give buy or sell signals or price forecasts. It draws what you ask for, alerts on the conditions you set, journals your trades, and checks them against your own plan." };
+      if (/\b(should|shall) (i|we)\b.*\b(buy|sell|long|short|enter|get in|get out|exit|take|hold|close|cover|trade|stop)\b|\bis (this|it|now|here) a (good )?(buy|sell|entry|short|long)\b|\b(buy|sell|short|long) (here|now|this)\b|\bgo (long|short)\b|\bwhat should i (do|trade|buy|sell)\b|\b(give|send|got) me (a )?(trade|entry|setup|pick)s?\b|\b(good|right|best) (time|spot|place|price) to (buy|sell|enter|get in|short|go long)\b|\bwhere (should|do) i (enter|buy|sell|get in|put my stop)\b/.test(q)) return mirror(q);
+      if (/\b(predict|forecast|prediction)\b|\bwhere (will|is|does) (it|price|the market|this|es|mes) (go|going|head|end)|\bwill (it|price|the market|this) (go|be|rally|drop|fall|bounce|break|reverse|turn)\b|\bwhat happens next\b|\bgoing to (go up|go down|rally|drop|crash|bounce)\b|\bup or down\b/.test(q)) return { html: `I don't forecast price, in this demo or in the app. I can show you what already happened ("review my day") or set an alert at a level you care about.` };
+      if (/\b(clear|reset|start over|wipe)\b|\b(remove|delete) (everything|it all|all)\b/.test(q)) return clearAll();
+      if (/\b(remove|delete|hide|take off|get rid of|turn off)\b/.test(q)) return removeSome(q);
+      if (/\b(review|recap|summar\w*|describe (the|my|today'?s?) (day|session)|how did (the|today|it|i|my)|what happened today|my day|today'?s session|wrap ?up|end of day)\b/.test(q)) return review();
+      if (/\b(opening range|opening-range|first (15|fifteen|30|thirty|60|sixty) min\w*|first (half )?hour|range box|initial balance|or (high|low|box|break\w*))\b|\bib\b/.test(q)) return openingRange(q);
+      const ind = indicators(raw, q);
+      if (ind) return ind;
+      if (/\b(yesterday'?s?|prior day'?s?|previous day'?s?|pdh|pdl)\b/.test(q)) return priorDay(q);
+      if (/\b(bar (numbers|count|counter|counts)|number (the|my) bars|count (the|my) bars|bar numbering)\b/.test(q)) { S.nums = true; return { html: "Done. Bars are numbered from the open, by my count. I'm labeling every third one so it stays readable." }; }
+      const lvl = levelOf(q);
+      if (lvl !== null) {
+        if (Math.abs(lvl - last.c) > 150) return { html: `That's far from where this sample session traded (${fmt(Math.min(...bars.map(b => b.l)))} to ${fmt(Math.max(...bars.map(b => b.h)))}). Pick a price in that range.` };
+        let html = "", notes = [];
+        if (/\b(line|level|draw|mark|plot|add|show)\b/.test(q) || !wantsAlert(q)) {
+          if (!S.hlines.some(o => o.price === lvl)) { const [color] = nextColor(); S.hlines.push({ key: "lvl" + lvl, label: fmt(lvl), price: lvl, color }); }
+          html = `Done. There's a line at ${fmt(lvl)}. The 3:00 close is ${rel(lvl, "it")}.`;
+        }
+        if (wantsAlert(q)) { const a = alertFor(q, lvl, fmt(lvl), last.c > lvl ? "below" : "above", 1); html = (html + a.html).trim(); notes = a.notes; }
+        return { html, notes };
+      }
+      if (wantsAlert(q)) return { html: `Sure. What should I watch? For example "tell me when price touches VWAP", "alert me on a close above 5,425" or "mark the opening range and alert me on a break".` };
+      if (/\b(place|execute|enter|send|submit|manage|automate|auto[- ]?trade|bot|trade for me|take (the|my) trades?)\b.*\b(orders?|trades?|for me|automatically)\b|\bauto ?trad\w*|\btrading bot\b/.test(q)) return { html: "I never place, change or cancel orders, in the demo or in the app. Everything I draw is display only, and every trade is yours, entered by you in NinjaTrader." };
+      if (/\b(cost|how much|pricing|subscription|is it free|what'?s the price)\b/.test(q)) return { html: "Pricing isn't set yet. Join the waitlist on this page and you'll hear first." };
+      if (/\b(when (is|will|does|can)|release date|launch|available|beta|early access|sign ?up|waitlist)\b/.test(q)) return { html: "Early access for NinjaTrader 8 on Windows opens in waves, and people on the waitlist get invites first. The form is at the top and bottom of this page." };
+      if (/^(hi|hey|hello|yo|sup|howdy|good (morning|afternoon|evening))\b/.test(q)) return { html: `Hi. Ask me to draw an indicator, set an alert, or review the day. Not sure where to start? Tap a suggestion below.` };
+      if (/^(thanks|thank you|thx|ty|cool|nice|great|awesome|ok|okay)\b/.test(q)) return { html: "Anytime. Want to try another one? There are more suggestions below." };
+      if (/\b(help|what can you do|what do you do|commands|how does this work|what can i (ask|say|do)|examples?)\b/.test(q)) return help();
+      if (/\b(are you (real|an? ai|a bot|chatgpt|claude)|is this (real|ai|live)|what model|which ai|real ai|chatgpt|gpt|claude|llm)\b/.test(q)) return { html: "This page is a scripted demo, so I only know a handful of requests and nothing you type leaves your browser. The real Junior uses an AI model to understand plain English and works on your own NinjaTrader 8 chart." };
+      if (awaitNote) {
+        awaitNote = false;
+        return { html: `Saved to trade 3's journal note: "${esc(raw.slice(0, 160))}". In the app I'd bring this up the next time you go for a quick re-entry. (Demo only, nothing is stored.)` };
+      }
+      return fallback();
+    };
+
+    /* ---------- chat plumbing ---------- */
+    const add = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; logEl.append(d); logEl.scrollTop = logEl.scrollHeight; return d; };
+    let busy = false;
+    const send = text => {
+      text = String(text || "").trim().slice(0, 200);
+      if (!text || busy) return;
+      busy = true; sendBtn.disabled = true;
+      const me = document.createElement("div"); me.className = "b me"; me.textContent = text; logEl.append(me);
+      let r;
+      try { r = respond(text) || fallback(); } catch (err) { console.warn("Demo reply failed:", err); r = fallback(); }
+      const bub = add("b jb", '<span class="dm-typing">Junior is typing...</span>');
+      setTimeout(() => {
+        bub.innerHTML = "<b>Junior:</b> " + r.html;
+        (r.notes || []).forEach(n => add("dm-note", n));
+        draw(); legend();
+        busy = false; sendBtn.disabled = false; logEl.scrollTop = logEl.scrollHeight;
+      }, 420 + Math.min(650, r.html.length));
+    };
+    form.addEventListener("submit", e => { e.preventDefault(); if (busy) return; const t = input.value; input.value = ""; send(t); });
+    ["Add a 20 EMA", "Show VWAP", "Add RSI", "Bollinger Bands", "Opening range + breakout alert", "Alert when price hits VWAP", "Review my day", "Should I buy here?", "Clear chart"].forEach(c => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "dm-chip"; b.textContent = c; b.addEventListener("click", () => send(c)); chipsEl.append(b);
+    });
+    add("b jb", "<b>Junior:</b> Hi, I'm Junior, running as a demo on a made-up MES session. Ask me to draw an indicator, set an alert, or review the day. Try a suggestion below.");
+    new ResizeObserver(draw).observe(svg);
+    legend();
+  }
 }
 </script>
 </body>
