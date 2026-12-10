@@ -228,7 +228,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
     <h2>Chat with Junior now</h2>
     <p class="lead">Try it on a sample session. Ask for an indicator, set an alert, or ask for a review of the day. This demo runs in your browser with scripted replies. The real Junior uses an AI model on your own NinjaTrader&nbsp;8 chart.</p>
     <div class="win" style="margin-top:22px">
-      <div class="bar"><b>MES</b><span>5 minute</span><span class="pill">Demo</span><span style="margin-left:auto">Made-up sample session</span></div>
+      <div class="bar"><b>MES</b><span>5 minute</span><span class="pill">Demo</span><span style="margin-left:auto" id="dmZone">Made-up sample session</span></div>
       <div class="dm">
         <div class="dm-chart"><div class="dm-legend" id="dmLegend" aria-hidden="true"></div><svg id="dmSvg" role="img" aria-label="Sample candlestick chart for the demo. Indicators you ask for are drawn here."></svg></div>
         <div class="dm-side">
@@ -465,7 +465,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
     const logEl = document.getElementById("dmLog"), form = document.getElementById("dmForm"), input = document.getElementById("dmIn");
     const chipsEl = document.getElementById("dmChips"), legendEl = document.getElementById("dmLegend"), sendBtn = form.querySelector("button");
 
-    /* ---------- made-up session: 78 five-minute bars, 8:30 to 3:00 CT ---------- */
+    /* ---------- made-up session: 78 five-minute bars, 9:30 AM to 4:00 PM ET ---------- */
     let seed = 20261211;
     const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     const tick = v => Math.round(v * 4) / 4;
@@ -487,7 +487,26 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       }
     }
     const lastI = N - 1, last = bars[lastI], closes = bars.map(b => b.c);
-    const tOf = i => { const m = 510 + 5 * (i + 1), h = Math.floor(m / 60); return (h > 12 ? h - 12 : h) + ":" + String(m % 60).padStart(2, "0"); };
+    /* Times show in the visitor's own time zone (browser setting via Intl, no IP lookup). The sample session is a
+       December weekday, 9:30 AM to 4:00 PM ET (14:30 to 21:00 UTC); dOf(i) is bar i's close time, dOf(-1) the open. */
+    const T0 = Date.UTC(2026, 11, 9, 14, 30), dOf = i => new Date(T0 + 300000 * (i + 1));
+    let fT, fH, fET, zone = "ET", sameET = true;
+    try {
+      fT = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+      fH = new Intl.DateTimeFormat(undefined, { hour: "numeric" });
+      fET = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+      const zp = opt => { try { return new Intl.DateTimeFormat("en-US", { timeZoneName: opt }).formatToParts(dOf(-1)).find(p => p.type === "timeZoneName").value; } catch (e) { return ""; } };
+      const g = zp("shortGeneric");
+      zone = /^[A-Z]{1,4}$/.test(g) ? g : (zp("short").replace(/^GMT\+0$/, "GMT") || "local time");
+      sameET = new Date(T0).getTimezoneOffset() === 300;
+    } catch (e) {
+      const pad = d => { const h = (d.getUTCHours() + 19) % 24; return (h % 12 || 12) + ":" + String(d.getUTCMinutes()).padStart(2, "0") + (h < 12 ? " AM" : " PM"); };
+      fT = fET = { format: pad }; fH = { format: d => pad(d).replace(":00", "") }; zone = "ET"; sameET = true;
+    }
+    const tOf = i => fT.format(dOf(i));
+    const etOf = i => fET.format(dOf(i)) + " ET";
+    const span = (a, b) => `${tOf(a)} to ${tOf(b)} ${zone}${sameET ? "" : ` (${fET.format(dOf(a))} to ${etOf(b)})`}`;
+    const closeAt = `the ${tOf(N - 1)} close`;
     const fmt = v => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const pts = d => { const r = tick(Math.abs(d)); return r.toLocaleString("en-US", { maximumFractionDigits: 2 }) + (r === 1 ? " point" : " points"); };
     const esc = s => s.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -536,7 +555,8 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       let out = "";
       const raw = (hi - lo) / Math.max(3, pH / 46), step = [1, 2.5, 5, 10, 25, 50, 100].find(s => s >= raw) || 250;
       for (let p = Math.ceil(lo / step) * step; p <= hi; p += step) out += `<line class="grid" x1="${L}" x2="${W - R}" y1="${f(y(p))}" y2="${f(y(p))}"/><text class="ax" x="${W - R + 8}" y="${f(y(p) + 4)}">${fmt(p).replace(/\.00$/, "")}</text>`;
-      for (let i = 0; i < N; i++) { const m = 510 + 5 * (i + 1); if (m % 60 === 0 && (W >= 560 || (m / 60) % 2 === 0)) out += `<text class="ax" x="${f(x(i))}" y="${H - 8}" text-anchor="middle">${tOf(i)}</text>`; }
+      for (let i = 0; i < N; i++) { const d = dOf(i); if (d.getMinutes() === 0 && (W >= 560 || d.getHours() % 2 === 0)) out += `<text class="ax" x="${f(x(i))}" y="${H - 8}" text-anchor="middle">${fH.format(d)}</text>`; }
+      out += `<text class="ax" x="${L}" y="${H - 8}">${zone}</text>`;
       S.boxes.forEach(o => {
         const x1 = x(o.n - 1) + bw / 2;
         out += `<rect x="${L}" y="${f(y(o.hi))}" width="${f(x1 - L)}" height="${f(y(o.lo) - y(o.hi))}" style="fill:var(--jrsoft);stroke:var(--jr)" stroke-width="1.2"/>`;
@@ -635,7 +655,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       const v = VWAP[lastI], touched = last.l <= v && last.h >= v && last.c > v;
       return { html: `That call is yours. I don't give buy or sell calls. Here's what your own plan says (sample plan):<ul>` +
         `<li>Opening-range breakout: ${orBreak >= 0 ? `the first 5-minute close outside the range came at ${tOf(orBreak)}, so it isn't a fresh trigger now.` : "price hasn't closed outside the opening range, so this setup's conditions aren't met."}</li>` +
-        `<li>VWAP pullback (a dip to VWAP that closes back above it): ${touched ? `the last bar did that, so this setup's conditions are met. Your plan puts the stop below the signal bar, at ${fmt(last.l - 0.25)}.` : `the 3:00 close is ${rel(v, "VWAP")}${last.c > v ? " and the bar didn't touch it" : ""}, so this setup's conditions aren't met.`}</li>` +
+        `<li>VWAP pullback (a dip to VWAP that closes back above it): ${touched ? `the last bar did that, so this setup's conditions are met. Your plan puts the stop below the signal bar, at ${fmt(last.l - 0.25)}.` : `${closeAt} is ${rel(v, "VWAP")}${last.c > v ? " and the bar didn't touch it" : ""}, so this setup's conditions aren't met.`}</li>` +
         `<li>Your sample journal shows 3 trades today, and your plan says 3 max.</li></ul>` };
     };
 
@@ -649,12 +669,12 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       const shape = hiI < N * 0.65 && c < hiP - rng * 0.3 ? `It trended up from the open, made its high at ${tOf(hiI)}, then pulled back and went sideways into the close.`
         : net > rng * 0.5 ? "It trended up most of the day and closed near the high." : net < -rng * 0.5 ? "It sold off most of the day and closed near the low." : "It chopped around in a range most of the day.";
       S.trades = true;
-      if (!S.lines.some(l => l.kind === "vwap") && !busyChart()) S.lines.push({ kind: "vwap", label: "VWAP", color: "var(--ink)", dash: "6 4", data: VWAP });
+      if (!S.lines.some(l => l.kind === "vwap") && !busyChart()) S.lines.push({ kind: "vwap", p: 0, label: "VWAP", color: "var(--ink)", dash: "6 4", data: VWAP });
       awaitNote = true;
-      return { html: `Here's the sample session:<ul>` +
+      return { html: `Here's the sample session, in your time zone (${zone}):<ul>` +
         `<li>Open ${fmt(o)}, close ${fmt(c)}, ${net >= 0 ? "up" : "down"} ${pts(net)}. High ${fmt(hiP)} at ${tOf(hiI)}, low ${fmt(loP)} at ${tOf(loI)}, a range of ${pts(rng)}.</li>` +
         `<li>${shape}</li>` +
-        (orBreak >= 0 ? `<li>The opening range (8:30 to 9:00) was ${fmt(OR30.lo)} to ${fmt(OR30.hi)}. The first close outside it was the ${tOf(orBreak)} bar, ${bars[orBreak].c > OR30.hi ? "above" : "below"}.</li>` : "") +
+        (orBreak >= 0 ? `<li>The opening range (${span(-1, 5)}) was ${fmt(OR30.lo)} to ${fmt(OR30.hi)}. The first close outside it was the ${tOf(orBreak)} bar, ${bars[orBreak].c > OR30.hi ? "above" : "below"}.</li>` : "") +
         `<li>Price closed above VWAP on ${above} of ${N} bars and crossed it ${crosses} times.${pdhI >= 0 ? ` It traded above yesterday's high (${fmt(PDH)}) at ${tOf(pdhI)}.` : ""}</li></ul>` +
         `Your trades from the sample journal, checked against your plan (sample: opening-range breakouts and VWAP pullbacks, 3 trades max, a 10-minute pause after any exit):<ol>` +
         `<li>${tOf(TRADES[0].i)} long, opening-range breakout. Followed your plan.</li>` +
@@ -666,7 +686,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
     const openingRange = q => {
       const n = /\b(15|fifteen)\b/.test(q) ? 3 : /\b(60|sixty|hour|initial balance|ib)\b/.test(q) ? 12 : 6, o = orOf(n);
       S.boxes = [{ label: `Opening range ${n * 5} min`, n, hi: o.hi, lo: o.lo }];
-      let html = `Done. Opening range 8:30 to ${tOf(n - 1)}: high ${fmt(o.hi)}, low ${fmt(o.lo)}, ${pts(o.hi - o.lo)} tall.`;
+      let html = `Done. Opening range ${span(-1, n - 1)}: high ${fmt(o.hi)}, low ${fmt(o.lo)}, ${pts(o.hi - o.lo)} tall.`;
       const notes = [];
       if (wantsAlert(q) || /\bbreak/.test(q)) {
         const m = modeOf(q, "out"), i = firstIdx(n, b => m === "below" ? b.c < o.lo : m === "above" ? b.c > o.hi : b.c > o.hi || b.c < o.lo);
@@ -712,7 +732,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
         const p = Math.min(50, Math.max(2, +(rsiM[1] || rsiM[2] || 14))), data = rsiOf(p), color = "var(--o3)";
         S.rsi = { p, data, color }; q2 = q2.replace(rsiM[0], " ");
         added.push(`RSI ${p} in the lower panel, with 70 and 30 marked`);
-        facts.push(`RSI reads ${data[lastI].toFixed(1)} at the 3:00 close.`);
+        facts.push(`RSI reads ${data[lastI].toFixed(1)} at ${closeAt}.`);
       }
       /* ATR band or Keltner channel */
       if (/\b(atr|keltner)\b/.test(q2)) {
@@ -741,7 +761,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
           const up = mid.map((v, i) => v === null ? null : v + k * sd[i]), lo = mid.map((v, i) => v === null ? null : v - k * sd[i]), [color, cname] = nextColor();
           S.bands.push({ kind: "boll", p, label: `Bollinger ${p}, ${k}`, color, up, lo, mid });
           added.push(`Bollinger Bands (${p}, ${k}) in ${cname}`);
-          facts.push(`The 3:00 close is ${last.c > up[lastI] ? "above the upper band" : last.c < lo[lastI] ? "below the lower band" : "inside the bands"}.`);
+          facts.push(`${closeAt.charAt(0).toUpperCase() + closeAt.slice(1)} is ${last.c > up[lastI] ? "above the upper band" : last.c < lo[lastI] ? "below the lower band" : "inside the bands"}.`);
           alertTarget = alertTarget || { s: /\b(lower|below|bottom)\b/.test(q) ? lo : up, name: /\b(lower|below|bottom)\b/.test(q) ? "the lower band" : "the upper band", dflt: /\b(lower|below|bottom)\b/.test(q) ? "below" : "above" };
         }
         q2 = q2.replace(/\b(bollinger|bb|bbands?)\b(\s*bands?)?(\s*\(?\d{1,2}\)?)?(\s*,?\s*\d(\.\d)?)?|\bbands?\b|(\d(?:\.\d)?)\s*(std|standard dev\w*|sd|sigma|deviations?)\b/g, " ");
@@ -750,7 +770,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       if (/\bvwap\b/.test(q2)) {
         const o = addLine("vwap", 0, VWAP, "VWAP", "VWAP", "6 4", ["var(--ink)", "dashed"]);
         const cr = closes.reduce((n, c, i) => n + (i && (c > VWAP[i]) !== (closes[i - 1] > VWAP[i - 1]) ? 1 : 0), 0);
-        if (o) facts.push(`The 3:00 close is ${rel(VWAP[lastI], "VWAP")}, and price crossed it ${cr} times today.`);
+        if (o) facts.push(`${closeAt.charAt(0).toUpperCase() + closeAt.slice(1)} is ${rel(VWAP[lastI], "VWAP")}, and price crossed it ${cr} times today.`);
         alertTarget = alertTarget || { s: VWAP, name: "VWAP", dflt: "touch" };
         q2 = q2.replace(/\bvwap\b/g, " ");
       }
@@ -769,7 +789,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
           const o = addLine(kind, p, data, `${kind.toUpperCase()} ${p}`, `${p} ${kind.toUpperCase()}`);
           if (o) made.push(o);
         });
-        if (made.length === 1 && !alertTarget) facts.push(`The 3:00 close is ${rel(made[0].data[lastI], "it")}.`);
+        if (made.length === 1 && !alertTarget) facts.push(`${closeAt.charAt(0).toUpperCase() + closeAt.slice(1)} is ${rel(made[0].data[lastI], "it")}.`);
         const mas = S.lines.filter(o => o.kind === "ema" || o.kind === "sma").sort((a, b) => a.p - b.p);
         if ((made.length >= 2 || /\bcross/.test(q)) && mas.length >= 2) {
           const [fa, sl] = made.length >= 2 ? made.slice().sort((a, b) => a.p - b.p) : mas, cx = crossings(fa.data, sl.data).slice(0, 4);
@@ -815,7 +835,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
         let html = "", notes = [];
         if (/\b(line|level|draw|mark|plot|add|show)\b/.test(q) || !wantsAlert(q)) {
           if (!S.hlines.some(o => o.price === lvl)) { const [color] = nextColor(); S.hlines.push({ key: "lvl" + lvl, label: fmt(lvl), price: lvl, color }); }
-          html = `Done. There's a line at ${fmt(lvl)}. The 3:00 close is ${rel(lvl, "it")}.`;
+          html = `Done. There's a line at ${fmt(lvl)}. ${closeAt.charAt(0).toUpperCase() + closeAt.slice(1)} is ${rel(lvl, "it")}.`;
         }
         if (wantsAlert(q)) { const a = alertFor(q, lvl, fmt(lvl), last.c > lvl ? "below" : "above", 1); html = (html + a.html).trim(); notes = a.notes; }
         return { html, notes };
@@ -857,7 +877,8 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
     ["Add a 20 EMA", "Show VWAP", "Add RSI", "Bollinger Bands", "Opening range + breakout alert", "Alert when price hits VWAP", "Review my day", "Should I buy here?", "Clear chart"].forEach(c => {
       const b = document.createElement("button"); b.type = "button"; b.className = "dm-chip"; b.textContent = c; b.addEventListener("click", () => send(c)); chipsEl.append(b);
     });
-    add("b jb", "<b>Junior:</b> Hi, I'm Junior, running as a demo on a made-up MES session. Ask me to draw an indicator, set an alert, or review the day. Try a suggestion below.");
+    add("b jb", `<b>Junior:</b> Hi, I'm Junior, running as a demo on a made-up MES session. It runs from the ${tOf(-1)} ${zone} open${sameET ? "" : ` (${etOf(-1)})`} to the ${tOf(N - 1)} close, shown in your time zone. Ask me to draw an indicator, set an alert, or review the day. Try a suggestion below.`);
+    const zEl = document.getElementById("dmZone"); if (zEl) zEl.textContent = `Made-up sample session · times in ${zone}`;
     new ResizeObserver(draw).observe(svg);
     legend();
   }
