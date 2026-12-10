@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junior coming soon</title>
+<link rel="canonical" href="https://juniortrader.ai/">
+<meta property="og:url" content="https://juniortrader.ai/">
+<meta name="description" content="Junior is an AI copilot for NinjaTrader 8 in development. Talk to your chart, get the indicators you describe, and a journal that fills itself from your fills. You make every call. Join the waitlist.">
+<meta property="og:title" content="Junior: talk to your chart">
+<meta property="og:description" content="An AI copilot for NinjaTrader 8, in development. It draws the indicators you describe, journals your trades from your fills, and holds you to your own plan. It never places orders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a calm, exact product launch page that speaks trader
+   IDEA a charting window where one sentence turns into a drawn indicator, an alert and a journal line
+   PICTURE full-width chart window: candles, EMA, an ATR band drawing in, alert pin, trade marks, chat panel, journal strip
+   COLOUR white chart paper (graphite at night), ink, teal up, coral down, Junior blue for everything Junior draws
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: title and waitlist across the top, chart window full width under; phone: title, window, form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1014);--ink:light-dark(#0e1217,#e9edf2);--mute:light-dark(#5b6571,#9ca6b2);--line:light-dark(#e3e6ea,#242b34);--panel:light-dark(#f4f6f8,#141920);--up:light-dark(#0b9886,#2fc5ae);--dn:light-dark(#e0454b,#ff6d70);--jr:light-dark(#2a55f5,#7390ff);--jrsoft:light-dark(rgba(42,85,245,.12),rgba(115,144,255,.16));--deep:light-dark(#0e1217,#05070a);--blue:light-dark(#2a55f5,#2c4fd6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;text-wrap:balance}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px/1 Archivo,Inter,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.brand svg{width:30px;height:30px}
+.links{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.links .cta{color:#fff;background:var(--blue);padding:10px 16px;border-radius:999px;font-weight:600}
+.links .cta:hover{color:#fff;filter:brightness(1.08)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:end;padding-top:clamp(12px,2vw,28px);padding-bottom:28px}
+.pitch{margin-top:16px;font-size:17px;max-width:62ch;color:var(--ink)}
+.status{margin-top:14px;font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--jr);flex:none;box-shadow:0 0 0 4px var(--jrsoft)}
+.join{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.join label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,select{font:16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--mute) 45%,transparent);border-radius:10px;padding:12px 14px;min-height:46px}
+input[type=email]{flex:1 1 220px}
+select{width:100%;margin-top:10px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--jr);outline-offset:2px}
+button{font:600 16px/1 Inter,system-ui,sans-serif;color:#fff;background:var(--blue);border:0;border-radius:10px;padding:0 20px;min-height:46px;cursor:pointer;flex:0 0 auto}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(1px)}
+button[disabled]{opacity:.6;cursor:progress}
+.fine{font-size:13px;color:var(--mute);margin-top:10px}
+.msg{font-size:15px;margin-top:10px;font-weight:500}
+.msg:empty{display:none}
+.msg.ok{color:var(--up)}
+.msg.err{color:var(--dn)}
+.win{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);font-size:14px;color:var(--mute);flex-wrap:wrap}
+.bar b{color:var(--ink);font-weight:600}
+.pill{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 310px}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.c-up{fill:var(--up)}.s-up{stroke:var(--up)}
+.c-dn{fill:var(--dn)}.s-dn{stroke:var(--dn)}
+.grid{stroke:var(--line);stroke-width:1}
+.ax{fill:var(--mute)}
+.ema{fill:none;stroke:var(--mute);stroke-width:1.5}
+.bandl{fill:none;stroke:var(--jr);stroke-width:2.4}
+.bandf{fill:var(--jrsoft)}
+.jr{fill:var(--jr)}
+.ink{fill:var(--ink)}
+.trade{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 3}
+.tag{fill:var(--ink)}
+.tagt{fill:var(--bg);stroke:none}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){.draw{animation:pen 1.6s ease-out .5s both}}
+@keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.chat{border-left:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.chat h4{margin:0 0 2px;font-size:13px;color:var(--mute);font-weight:600}
+.b{border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45;max-width:94%}
+.me{align-self:flex-end;background:var(--panel);border:1px solid var(--line)}
+.jb{align-self:flex-start;background:var(--jrsoft);border:1px solid color-mix(in srgb,var(--jr) 30%,transparent)}
+.jb b{color:var(--jr)}
+.journal{grid-column:1/-1;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--panel)}
+.journal>div{padding:12px 14px;font-size:14.5px}
+.journal>div+div{border-left:1px solid var(--line)}
+.jh{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.nums{font-variant-numeric:tabular-nums}
+.nums span{white-space:nowrap}
+.flag{color:var(--dn);font-weight:600}
+.sample{font-size:13px;color:var(--mute);margin-top:10px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,56px);margin-top:28px}
+.feat{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.feat svg{width:120px;height:84px}
+.feat p{margin-top:8px;color:var(--ink)}
+.lead{margin-top:12px;max-width:64ch;color:var(--mute);font-size:17px}
+.dark{background:var(--deep);color:#eef1f5}
+.dark .lead{color:#aab3bf}
+.nots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px}
+.not{border-top:2px solid #eef1f5;padding-top:16px}
+.not h3{color:#fff}
+.not p{margin-top:8px;color:#c4ccd6}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,56px);margin-top:20px}
+.faq div{padding:18px 0;border-top:1px solid var(--line)}
+.faq p{margin-top:6px;color:var(--mute)}
+.final{background:var(--blue);color:#fff}
+.final .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.final p.sub{margin-top:12px;color:#dfe6ff;max-width:52ch}
+.final .join{background:#fff;color:#0e1217;border:0}
+.final .join input,.final .join select{color:#0e1217;background:#fff}
+.final .join .fine{color:#4d5866}
+.final button{background:#0e1217}
+footer{font-size:13px;color:var(--mute)}
+footer p+p{margin-top:8px}
+footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.chat{border-left:0;border-top:1px solid var(--line)}.journal{grid-template-columns:minmax(0,1fr)}.journal>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:760px){.hero,.final .inner{grid-template-columns:minmax(0,1fr)}.hero{align-items:start}.feats,.faq{grid-template-columns:minmax(0,1fr)}.nots{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}.links a:not(.cta){display:none}}
+@media(max-width:420px){.feat{grid-template-columns:minmax(0,1fr)}.feat svg{width:110px;height:76px}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-block:0">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top" aria-label="Junior home">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="22" rx="7" fill="var(--blue)"/><path d="M8 23 L8 29 L14 23Z" fill="var(--blue)"/><line x1="11" y1="5.5" x2="11" y2="18.5" stroke="#fff" stroke-width="1.6"/><rect x="8.5" y="8" width="5" height="7" rx="1" fill="#fff"/><line x1="19" y1="4.5" x2="19" y2="17" stroke="#fff" stroke-width="1.6"/><rect x="16.5" y="6.5" width="5" height="6.5" rx="1" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
+        Junior
+      </a>
+      <div class="links">
+        <a href="#how">How it works</a>
+        <a href="#promise">What it won't do</a>
+        <a href="#faq">FAQ</a>
+        <a class="cta" href="#waitlist">Join the waitlist</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Talk to your chart. Junior remembers how you trade.</h1>
+        <p class="pitch">Junior is an AI copilot for NinjaTrader&nbsp;8. Describe an indicator and it draws it on your chart. It journals every trade from your fills and learns your habits, so it can point out when you break your own rules and show how a setup compares with your own history. You make every call.</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>In development. Early access for NinjaTrader&nbsp;8 on Windows will open in waves.</p>
+      </div>
+      <form class="join wl" id="waitlist" novalidate>
+        <label for="wl-email-1">Get an early-access invite</label>
+        <div class="row">
+          <input type="email" id="wl-email-1" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <button type="submit">Join the waitlist</button>
+        </div>
+        <select id="wl-platform-1" name="platform" aria-label="Where do you trade?">
+          <option value="">Where do you trade? (optional)</option>
+          <option>NinjaTrader 8</option>
+          <option>Another platform</option>
+          <option>Not trading yet</option>
+        </select>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="fine">Launch news and early-access invites only. Unsubscribe anytime. We never sell your email.</p>
+      </form>
+    </div>
+
+    <figure class="win" style="margin:0" aria-label="Illustration: Junior drawing an indicator, firing an alert and logging a trade on a sample chart">
+      <div class="bar"><b>MES</b><span>5 minute</span><span class="pill">Junior connected</span><span style="margin-left:auto">Sample data</span></div>
+      <div class="body">
+        <div class="fig"><svg id="chart" role="img" aria-label="Sample candlestick chart with a 20-period EMA and a blue band one ATR above it, an alert where price closed above the band, and entry and exit marks"></svg></div>
+        <div class="chat" aria-label="Sample conversation">
+          <h4>Talking to Junior</h4>
+          <div class="b me">Draw a band one ATR above the 20 EMA. Tell me when a bar closes above it.</div>
+          <div class="b jb"><b>Junior:</b> Done. The band is in blue. I'll alert you on a 5-minute close above it.</div>
+          <div class="b me">Have I traded a range like this before?</div>
+          <div class="b jb"><b>Junior:</b> Closest in your journal is Nov 12, a 9-point morning range. Your note that day: "entered late, chased the breakout."</div>
+        </div>
+        <div class="journal">
+          <div><div class="jh">Journal, logged from your fills</div><span class="nums" id="jline">Long 1 MES</span></div>
+          <div><div class="jh">Plan check</div><span class="flag">4th trade today.</span> Your plan says 3 max, then stop for the day.</div>
+        </div>
+      </div>
+    </figure>
+    <p class="sample">Illustration with made-up sample data. Not a real account, trade or result.</p>
+  </div>
+</section>
+
+<section class="band" id="how" style="padding-top:clamp(12px,2vw,32px)">
+  <div class="wrap">
+    <h2>One copilot beside your chart</h2>
+    <p class="lead">Junior runs next to NinjaTrader 8 and reads your chart through a small companion indicator. Everything it draws, logs or flags comes from your chart data and your own trades.</p>
+    <div class="feats">
+      <div class="feat">
+        <svg viewBox="0 0 120 84" aria-hidden="true"><rect x="2" y="6" width="62" height="28" rx="8" fill="var(--panel)" stroke="var(--line)"/><path d="M14 34 L14 44 L24 34Z" fill="var(--panel)" stroke="var(--line)"/><rect x="10" y="15" width="40" height="4" rx="2" fill="var(--mute)"/><rect x="10" y="23" width="28" height="4" rx="2" fill="var(--mute)"/><path d="M6 76 C30 70 44 50 64 54 S98 40 116 30" fill="none" stroke="var(--jr)" stroke-width="3"/><path d="M6 80 C30 76 44 62 64 64 S98 54 116 46" fill="none" stroke="var(--mute)" stroke-width="1.5"/></svg>
+        <div><h3>Say it, see it</h3><p>Describe an indicator in plain words: a band, a moving-average cross, yesterday's high and low, the opening range. Junior draws it on your chart and changes it when you change your mind.</p></div>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 120 84" aria-hidden="true"><rect x="2" y="10" width="40" height="56" rx="6" fill="var(--panel)" stroke="var(--line)"/><rect x="9" y="20" width="26" height="4" rx="2" fill="var(--mute)"/><rect x="9" y="30" width="18" height="4" rx="2" fill="var(--mute)"/><rect x="9" y="40" width="22" height="4" rx="2" fill="var(--up)"/><path d="M48 38 H64 M58 32 L64 38 L58 44" fill="none" stroke="var(--jr)" stroke-width="2.4"/><rect x="70" y="14" width="48" height="12" rx="3" fill="var(--jrsoft)"/><rect x="70" y="32" width="48" height="12" rx="3" fill="var(--panel)" stroke="var(--line)"/><rect x="70" y="50" width="48" height="12" rx="3" fill="var(--panel)" stroke="var(--line)"/></svg>
+        <div><h3>A journal that fills itself</h3><p>Each trade is logged from your NinjaTrader fills. Junior then asks for the part only you know: why you took it and how you felt.</p></div>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 120 84" aria-hidden="true"><g fill="none" stroke-width="2.4"><path d="M6 16 l5 5 l9 -10" stroke="var(--up)"/><path d="M6 40 l5 5 l9 -10" stroke="var(--up)"/><path d="M8 60 l10 10 M18 60 l-10 10" stroke="var(--dn)"/></g><rect x="30" y="12" width="70" height="6" rx="3" fill="var(--mute)"/><rect x="30" y="36" width="56" height="6" rx="3" fill="var(--mute)"/><rect x="30" y="62" width="84" height="6" rx="3" fill="var(--dn)"/></svg>
+        <div><h3>Holds you to your own plan</h3><p>Write your plan once, in your own words. Junior points out when a trade breaks it: too many trades, a skipped stop, a fast re-entry after a loss.</p></div>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 120 84" aria-hidden="true"><rect x="4" y="22" width="44" height="30" rx="3" fill="var(--jrsoft)" stroke="var(--jr)" stroke-width="1.6"/><rect x="72" y="18" width="44" height="34" rx="3" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M50 37 H70" stroke="var(--mute)" stroke-width="1.6"/><rect x="4" y="62" width="30" height="6" rx="3" fill="var(--jr)"/><rect x="72" y="62" width="30" height="6" rx="3" fill="var(--mute)"/></svg>
+        <div><h3>Your history, on the spot</h3><p>Ask whether today's setup looks like one you have traded before. Junior answers from your own journal, with the dates and the notes you wrote.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="promise">
+  <div class="wrap">
+    <h2>You make every call</h2>
+    <p class="lead">Junior is a charting, alert and journaling tool. It is built to stay out of your trading decisions.</p>
+    <div class="nots">
+      <div class="not"><h3>It never touches your orders</h3><p>Junior never places, moves or cancels an order. Every trade is yours, entered by you in NinjaTrader.</p></div>
+      <div class="not"><h3>No signals, no predictions</h3><p>It doesn't tell you to buy or sell and it doesn't forecast price. It draws what you ask for and alerts on the conditions you set.</p></div>
+      <div class="not"><h3>No promises about results</h3><p>Futures trading is risky. Junior helps you see your own habits more clearly. What you do with that is up to you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div><h3>When can I use it?</h3><p>Early access opens in waves for NinjaTrader 8 on Windows. People on the waitlist get invites first.</p></div>
+      <div><h3>What will it cost?</h3><p>Pricing isn't set yet. Waitlist members will hear about it first.</p></div>
+      <div><h3>Which charts does it work with?</h3><p>It's designed for any NinjaTrader 8 chart, on any instrument or timeframe. The first users will mostly be futures day traders.</p></div>
+      <div><h3>Where does the AI come in?</h3><p>Junior uses a large language model to understand what you type or say and turn it into chart drawings, alerts and journal notes. The lines, alerts and stats themselves are calculated from your chart data and your trades.</p></div>
+      <div><h3>Is Junior made by NinjaTrader?</h3><p>No. Junior is an independent tool. It isn't affiliated with, endorsed by or sponsored by NinjaTrader.</p></div>
+      <div><h3>Can I help shape it?</h3><p>Yes. Early-access users will be asked what to build next, starting with the waitlist.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap inner">
+    <div>
+      <h2>Be first to try Junior</h2>
+      <p class="sub">Join the waitlist for an early-access invite and launch news. One or two emails a month at most.</p>
+    </div>
+    <form class="join wl" novalidate>
+      <label for="wl-email-2">Email</label>
+      <div class="row">
+        <input type="email" id="wl-email-2" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <button type="submit">Join the waitlist</button>
+      </div>
+      <select id="wl-platform-2" name="platform" aria-label="Where do you trade?">
+        <option value="">Where do you trade? (optional)</option>
+        <option>NinjaTrader 8</option>
+        <option>Another platform</option>
+        <option>Not trading yet</option>
+      </select>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <p class="msg" role="status" aria-live="polite"></p>
+      <p class="fine">Launch news and early-access invites only. Unsubscribe anytime.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="top"><a class="brand" href="#top" style="font-size:18px">Junior</a><span>&copy; 2026 Junior</span></div>
+    <p><b>Risk disclosure.</b> Futures trading involves substantial risk of loss and is not suitable for every investor. Junior is software for charting, alerts and journaling. It does not provide investment advice or trade recommendations, and it never places orders. Any illustration on this page uses sample data and is not a real trade or result.</p>
+    <p>NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC. Junior is not affiliated with, endorsed by or sponsored by NinjaTrader.</p>
+    <p>Your email is used only to send Junior launch news and early-access invites.</p>
+  </div>
+</footer>
+
+<script>
+{
+  /* Waitlist settings (see DEPLOY.md). FormSubmit's AJAX endpoint takes JSON and
+     emails each signup to the address in the URL. The first signup triggers a one-time
+     activation email to that address; nothing is delivered until it is confirmed.
+     Signups are only sent from the live hosts below; anywhere else the form runs in preview. */
+  const WAITLIST = { action: "https://formsubmit.co/ajax/waitlist@juniortrader.ai", subject: "Junior waitlist signup" };
+  const LIVE = /(^|\.)juniortrader\.ai$|\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+
+  const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  for (const f of document.querySelectorAll("form.wl")) {
+    const msg = f.querySelector(".msg"), btn = f.querySelector("button");
+    const say = (t, cls) => { msg.textContent = t; msg.className = "msg " + (cls || ""); };
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = f.querySelector("input[type=email]").value.trim();
+      const platform = f.querySelector("select").value;
+      const honey = f.querySelector("input[name=_honey]").value;
+      if (!okEmail(email)) { say("Please enter a valid email address.", "err"); return; }
+      if (!LIVE) { say("Preview copy: signups switch on when this page goes live.", "ok"); return; }
+      btn.disabled = true; say("Adding you...");
+      try {
+        const r = await fetch(WAITLIST.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ email, platform: platform || "not given", _subject: WAITLIST.subject, _template: "table", _honey: honey })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || String(d.success) !== "true") throw new Error(d.message || "HTTP " + r.status);
+        say("You're on the list. We'll email you when early access opens.", "ok");
+        f.reset();
+      } catch (err) {
+        console.warn("Waitlist signup failed:", err);
+        say("That didn't go through. Please try again in a minute.", "err");
+      } finally { btn.disabled = false; }
+    });
+  }
+
+  /* Sample chart: a deterministic made-up session, drawn at real pixel size. */
+  const s0 = { v: 20261210 };
+  const rnd = () => (s0.v = s0.v * 16807 % 2147483647) / 2147483647;
+  const tick = x => Math.round(x * 4) / 4;
+  const N = 78, ALERT = 54, STOP_PTS = 4.5;
+  const target = i => i < 25 ? 5384 + i * 0.56 : i < ALERT ? 5397 + Math.sin(i * 0.9) * 1.2 : i === ALERT ? 5403.5 : i <= ALERT + 3 ? 5403.5 - (i - ALERT) * 1.6 : 5397.5 + Math.sin(i * 0.5) * 1.1 - (i - 60) * 0.03;
+  const bars = [];
+  let prev = 5383.5;
+  for (let i = 0; i < N; i++) {
+    const o = tick(prev + (rnd() - 0.5) * 0.5);
+    const c = i === ALERT ? 5403.5 : tick(target(i) + (rnd() - 0.5) * (i > 25 && i < ALERT ? 1.2 : 1.8));
+    const h = tick(Math.max(o, c) + rnd() * 1.1 + 0.25), l = tick(Math.min(o, c) - rnd() * 1.1 - 0.25);
+    bars.push({ o, h, l, c }); prev = c;
+  }
+  const entry = bars[ALERT + 1].o, stop = tick(entry - STOP_PTS), exitIdx = ALERT + 3;
+  bars[exitIdx].l = Math.min(bars[exitIdx].l, tick(stop - 0.25));
+  const k = 2 / 21, ema = [], atr = [], band = [];
+  bars.forEach((b, i) => {
+    ema.push(i ? b.c * k + ema[i - 1] * (1 - k) : b.c);
+    const tr = i ? Math.max(b.h - b.l, Math.abs(b.h - bars[i - 1].c), Math.abs(b.l - bars[i - 1].c)) : b.h - b.l;
+    atr.push(i < 14 ? (i ? (atr[i - 1] * i + tr) / (i + 1) : tr) : (atr[i - 1] * 13 + tr) / 14);
+    band.push(ema[i] + atr[i]);
+  });
+  const fmt = x => x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const jl = document.getElementById("jline"); jl.textContent = "";
+  ["Long 1 MES", "in " + fmt(entry), "stop " + fmt(stop), "out " + fmt(stop), "tag: band breakout"].forEach((t, i) => { if (i) jl.append(" · "); const sp = document.createElement("span"); sp.textContent = t; jl.append(sp); });
+
+  const svg = document.getElementById("chart");
+  const timeOf = i => { const m = 8 * 60 + 30 + 5 * (i + 1); return { h: Math.floor(m / 60), m: m % 60 }; };
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const L = 10, R = W < 520 ? 68 : 70, T = 30, B = 26;
+    let lo = Infinity, hi = -Infinity;
+    bars.forEach((b, i) => { lo = Math.min(lo, b.l); hi = Math.max(hi, b.h, i >= 36 ? band[i] : -Infinity); });
+    lo -= 1; hi += 2.5;
+    const bw = (W - L - R) / N, x = i => L + (i + 0.5) * bw, y = p => T + (hi - p) / (hi - lo) * (H - T - B);
+    const step = (hi - lo) / ((H - T - B) / 48) > 2.5 ? 5 : 2.5;
+    let out = "";
+    for (let p = Math.ceil(lo / step) * step; p <= hi; p += step) {
+      out += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(p).toFixed(1)}" y2="${y(p).toFixed(1)}"/><text class="ax" x="${W - R + 8}" y="${(y(p) + 4).toFixed(1)}">${fmt(p).replace(".00", "")}</text>`;
+    }
+    for (let i = 0; i < N; i++) {
+      const t = timeOf(i);
+      if (t.m === 0 && (W >= 520 || t.h % 2 === 0)) out += `<text class="ax" x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${t.h > 12 ? t.h - 12 : t.h}:00</text>`;
+    }
+    const S = 36; /* the band starts where the trader asked for it, 11:30 */
+    const up = band.slice(S).map((v, j) => `${x(j + S).toFixed(1)},${y(v).toFixed(1)}`);
+    const em = ema.slice(S).map((v, j) => `${x(j + S).toFixed(1)},${y(v).toFixed(1)}`);
+    out += `<polygon class="bandf" points="${up.join(" ")} ${em.slice().reverse().join(" ")}"/>`;
+    out += `<polyline class="ema" points="${ema.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}"/>`;
+    out += `<polyline class="bandl draw" pathLength="1" points="${up.join(" ")}"/>`;
+    const cw = Math.max(1.6, bw * 0.62);
+    bars.forEach((b, i) => {
+      const u = b.c >= b.o, cls = u ? "up" : "dn", top = y(Math.max(b.o, b.c)), hgt = Math.max(1, Math.abs(y(b.o) - y(b.c)));
+      out += `<line class="s-${cls}" stroke-width="1.2" x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${y(b.h).toFixed(1)}" y2="${y(b.l).toFixed(1)}"/><rect class="c-${cls}" x="${(x(i) - cw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${cw.toFixed(1)}" height="${hgt.toFixed(1)}"/>`;
+    });
+    const ax = x(ALERT), ay = y(bars[ALERT].h) - 12, left = ax > W * 0.55;
+    out += `<circle class="jr" cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="5"/><text class="jr" x="${(ax + (left ? -10 : 10)).toFixed(1)}" y="${(ay + 4).toFixed(1)}" text-anchor="${left ? "end" : "start"}">Alert: closed above band</text>`;
+    const x0 = x(ALERT + 1) - cw / 2 - 2, x1 = x(exitIdx) + cw / 2 + 6, ey = y(entry), xy = y(stop);
+    out += `<line class="trade" x1="${x0.toFixed(1)}" x2="${x1.toFixed(1)}" y1="${ey.toFixed(1)}" y2="${ey.toFixed(1)}"/>${W >= 520 ? `<text class="ink" x="${(x1 + 5).toFixed(1)}" y="${(ey + 4).toFixed(1)}">In</text>` : ""}`;
+    out += `<line class="trade" x1="${x0.toFixed(1)}" x2="${x1.toFixed(1)}" y1="${xy.toFixed(1)}" y2="${xy.toFixed(1)}"/>${W >= 520 ? `<text class="ink" x="${(x1 + 5).toFixed(1)}" y="${(xy + 16).toFixed(1)}">Out</text>` : ""}`;
+    const li = N - 9;
+    if (W >= 420) out += `<text class="jr" x="${x(li).toFixed(1)}" y="${(y(band[li]) - 10).toFixed(1)}" text-anchor="middle">EMA 20 + 1 ATR</text>`;
+    const last = bars[N - 1].c, ly = y(last);
+    out += `<rect class="tag" x="${W - R + 2}" y="${(ly - 10).toFixed(1)}" width="${R - 4}" height="20" rx="4"/><text class="tagt" x="${W - R + 8}" y="${(ly + 4).toFixed(1)}">${fmt(last)}</text>`;
+    svg.innerHTML = out;
+  };
+  const chartRO = new ResizeObserver(draw);
+  chartRO.observe(svg);
+}
+</script>
+</body>
+</html>
