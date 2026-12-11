@@ -347,11 +347,11 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
 
 <script>
 {
-  /* Waitlist settings (see DEPLOY.md). FormSubmit's AJAX endpoint takes JSON and
-     emails each signup to the address in the URL. The first signup triggers a one-time
-     activation email to that address; nothing is delivered until it is confirmed.
+  /* Waitlist settings (tools\gform_wire.py writes these). Signups go to Derek's Google Form,
+     which stores them in a Google Sheet in his account. Google's formResponse endpoint gives no
+     readable (CORS) answer, so the request is sent "no-cors": a resolved fetch counts as sent.
      Signups are only sent from the live hosts below; anywhere else the form runs in preview. */
-  const WAITLIST = { action: "https://formsubmit.co/ajax/waitlist@juniortrader.ai", subject: "Junior waitlist signup" };
+  const WAITLIST = { action: "https://docs.google.com/forms/d/e/1FAIpQLSfOj4S7YaVcOM8wPQGG5x2wwYsEoRxht5a1SzoerUO7FO7YRA/formResponse", email: "entry.2081561626", platform: "entry.290238790" };
   const LIVE = /(^|\.)juniortrader\.ai$|\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 
   const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -365,24 +365,13 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       const honey = f.querySelector("input[name=_honey]").value;
       if (!okEmail(email)) { say("Please enter a valid email address.", "err"); return; }
       if (!LIVE) { say("Preview copy: signups switch on when this page goes live.", "ok"); return; }
+      const done = () => { say("You're on the list. We'll email you when early access opens.", "ok"); f.reset(); };
+      if (honey) { done(); return; }  /* hidden field only bots fill in: drop quietly */
       btn.disabled = true; say("Adding you...");
       try {
-        const r = await fetch(WAITLIST.action, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({ email, platform: platform || "not given", _subject: WAITLIST.subject, _template: "table", _honey: honey })
-        });
-        const d = await r.json().catch(() => ({}));
-        if (/activat/i.test(String(d.message || ""))) {
-          /* FormSubmit's very first submission only sends the one-time "Activate Form" email;
-             the signup itself is not delivered until that link is clicked. */
-          console.warn("Waitlist form not activated yet:", d.message);
-          say("Signups are being switched on right now. Please try again later today.", "err");
-          return;
-        }
-        if (!r.ok || String(d.success) !== "true") throw new Error(d.message || "HTTP " + r.status);
-        say("You're on the list. We'll email you when early access opens.", "ok");
-        f.reset();
+        const body = new URLSearchParams({ [WAITLIST.email]: email, [WAITLIST.platform]: platform || "not given", fvv: "1", pageHistory: "0" });
+        await fetch(WAITLIST.action, { method: "POST", mode: "no-cors", body });
+        done();
       } catch (err) {
         console.warn("Waitlist signup failed:", err);
         say("That didn't go through. Please try again in a minute.", "err");
