@@ -373,6 +373,13 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
           body: JSON.stringify({ email, platform: platform || "not given", _subject: WAITLIST.subject, _template: "table", _honey: honey })
         });
         const d = await r.json().catch(() => ({}));
+        if (/activat/i.test(String(d.message || ""))) {
+          /* FormSubmit's very first submission only sends the one-time "Activate Form" email;
+             the signup itself is not delivered until that link is clicked. */
+          console.warn("Waitlist form not activated yet:", d.message);
+          say("Signups are being switched on right now. Please try again later today.", "err");
+          return;
+        }
         if (!r.ok || String(d.success) !== "true") throw new Error(d.message || "HTTP " + r.status);
         say("You're on the list. We'll email you when early access opens.", "ok");
         f.reset();
