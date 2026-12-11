@@ -226,7 +226,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
 <section class="band" id="demo" style="padding-top:clamp(12px,2vw,32px)">
   <div class="wrap">
     <h2>Chat with Junior now</h2>
-    <p class="lead">Try it on a sample session. Ask for an indicator, set an alert, or ask for a review of the day. This demo runs in your browser with scripted replies. The real Junior uses an AI model on your own NinjaTrader&nbsp;8 chart.</p>
+    <p class="lead">Try it on a sample session. Ask for an indicator, set an alert, or ask for a review of the day. This demo runs in your browser with scripted replies. The real Junior uses an AI model beside your NinjaTrader&nbsp;8 chart.</p>
     <div class="win" style="margin-top:22px">
       <div class="bar"><b>MES</b><span>5 minute</span><span class="pill">Demo</span><span style="margin-left:auto" id="dmZone">Made-up sample session</span></div>
       <div class="dm">
@@ -619,7 +619,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
     };
 
     /* ---------- replies ---------- */
-    const help = () => ({ html: `In this demo I can draw moving averages ("add a 9 and 21 EMA"), VWAP, RSI, Bollinger Bands, an ATR band, yesterday's high and low, bar numbers, the opening range and price levels. I can set alerts ("tell me when price touches VWAP"), review the day, and show what your own plan says when you ask "should I buy?". The real Junior understands plain English through an AI model and works on your own NinjaTrader 8 chart.` });
+    const help = () => ({ html: `In this demo I can draw moving averages ("add a 9 and 21 EMA"), VWAP, RSI, Bollinger Bands, an ATR band, yesterday's high and low, bar numbers, the opening range and price levels. I can set alerts ("tell me when price touches VWAP"), review the day, and show what your own plan says when you ask "should I buy?". The real Junior understands plain English through an AI model and works beside your NinjaTrader 8 chart.` });
     const fallback = () => ({ html: `This demo only knows a few requests, so I didn't catch that. Try one of the suggestions below, or ask "what can you do?". The real Junior uses an AI model and understands plain English.` });
     const clearAll = () => { S = fresh(); pal = 0; return { html: "Cleared. The chart is back to plain candles." }; };
     const busyChart = () => S.lines.length + S.bands.length >= 6;
@@ -651,7 +651,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       const v = VWAP[lastI], touched = last.l <= v && last.h >= v && last.c > v;
       return { html: `That call is yours. I don't give buy or sell calls. Here's what your own plan says (sample plan):<ul>` +
         `<li>Opening-range breakout: ${orBreak >= 0 ? `the first 5-minute close outside the range came at ${tOf(orBreak)}, so it isn't a fresh trigger now.` : "price hasn't closed outside the opening range, so this setup's conditions aren't met."}</li>` +
-        `<li>VWAP pullback (a dip to VWAP that closes back above it): ${touched ? `the last bar did that, so this setup's conditions are met. Your plan puts the stop below the signal bar, at ${fmt(last.l - 0.25)}.` : `${closeAt} is ${rel(v, "VWAP")}${last.c > v ? " and the bar didn't touch it" : ""}, so this setup's conditions aren't met.`}</li>` +
+        `<li>VWAP pullback (a dip to VWAP that closes back above it): ${touched ? `the last bar dipped to VWAP and closed back above it. Whether that's a trade is your call.` : `${closeAt} is ${rel(v, "VWAP")}${last.c > v ? " and the bar didn't touch it" : ""}, so this setup's conditions aren't met.`}</li>` +
         `<li>Your sample journal shows 3 trades today, and your plan says 3 max.</li></ul>` };
     };
 
@@ -812,7 +812,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       const q = raw.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
       if (offerRule && /^(yes|yeah|yep|sure|ok|okay|y|please|let's|lets)\b/.test(q)) {
         offerRule = false;
-        return { html: `In the app you'd describe it in your own words, like "short a 5-minute close below the opening-range low, stop above the signal bar", and I'd watch for it from then on. This demo can't save rules, but that's how it works.` };
+        return { html: `In the app you'd write the rule in your own words, and I'd save exactly what you decide and read it back to you when it matters. This demo can't save rules, but that's how it works.` };
       }
       if (/\bsignals?\b/.test(q) && !/\bshould\b/.test(q)) return { html: "No. Junior doesn't give buy or sell signals or price forecasts. It draws what you ask for, alerts on the conditions you set, journals your trades, and checks them against your own plan." };
       if (/\b(should|shall) (i|we)\b.*\b(buy|sell|long|short|enter|get in|get out|exit|take|hold|close|cover|trade|stop)\b|\bis (this|it|now|here) a (good )?(buy|sell|entry|short|long)\b|\b(buy|sell|short|long) (here|now|this)\b|\bgo (long|short)\b|\bwhat should i (do|trade|buy|sell)\b|\b(give|send|got) me (a )?(trade|entry|setup|pick)s?\b|\b(good|right|best) (time|spot|place|price) to (buy|sell|enter|get in|short|go long)\b|\bwhere (should|do) i (enter|buy|sell|get in|put my stop)\b/.test(q)) return mirror(q);
@@ -843,7 +843,7 @@ footer .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;a
       if (/^(hi|hey|hello|yo|sup|howdy|good (morning|afternoon|evening))\b/.test(q)) return { html: `Hi. Ask me to draw an indicator, set an alert, or review the day. Not sure where to start? Tap a suggestion below.` };
       if (/^(thanks|thank you|thx|ty|cool|nice|great|awesome|ok|okay)\b/.test(q)) return { html: "Anytime. Want to try another one? There are more suggestions below." };
       if (/\b(help|what can you do|what do you do|commands|how does this work|what can i (ask|say|do)|examples?)\b/.test(q)) return help();
-      if (/\b(are you (real|an? ai|a bot|chatgpt|claude)|is this (real|ai|live)|what model|which ai|real ai|chatgpt|gpt|claude|llm)\b/.test(q)) return { html: "This page is a scripted demo, so I only know a handful of requests and nothing you type leaves your browser. The real Junior uses an AI model to understand plain English and works on your own NinjaTrader 8 chart." };
+      if (/\b(are you (real|an? ai|a bot|chatgpt|claude)|is this (real|ai|live)|what model|which ai|real ai|chatgpt|gpt|claude|llm)\b/.test(q)) return { html: "This page is a scripted demo, so I only know a handful of requests and nothing you type leaves your browser. The real Junior uses an AI model to understand plain English and works beside your NinjaTrader 8 chart." };
       if (awaitNote) {
         awaitNote = false;
         return { html: `Saved to trade 3's journal note: "${esc(raw.slice(0, 160))}". In the app I'd bring this up the next time you go for a quick re-entry. (Demo only, nothing is stored.)` };
