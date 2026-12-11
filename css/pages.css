@@ -1,7 +1,8 @@
 /* Junior site pages: shared styles for thanks, lost-key, billing, download and the legal pages.
    Same colour variables as index.html (white chart paper, ink, teal up, coral down, Junior blue),
-   but no web fonts are downloaded: pages use Archivo / Inter only if they are installed locally,
-   otherwise the system font. Nothing here loads anything from another site.
+   This file loads no fonts itself: each page also links the site's self-hosted fonts/fonts.css (Archivo, Inter;
+   font-src 'self' in its Content-Security-Policy), with installed copies or the system font as the fallback.
+   Nothing here loads anything from another site.
    Two colours are a shade darker than index.html (--up, --dn) so status text passes WCAG AA contrast. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1014);--ink:light-dark(#0e1217,#e9edf2);--mute:light-dark(#5b6571,#9ca6b2);--line:light-dark(#e3e6ea,#242b34);--panel:light-dark(#f4f6f8,#141920);--up:light-dark(#087565,#2fc5ae);--dn:light-dark(#d23c42,#ff6d70);--jr:light-dark(#2a55f5,#7390ff);--jrsoft:light-dark(rgba(42,85,245,.12),rgba(115,144,255,.16));--deep:light-dark(#0e1217,#05070a);--blue:light-dark(#2a55f5,#2c4fd6)}
 *{box-sizing:border-box;min-width:0}
