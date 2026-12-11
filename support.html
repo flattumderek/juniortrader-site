@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help and troubleshooting | Junior</title>
+<meta name="description" content="Fixes for installing Junior, activating your license, connecting NinjaTrader 8 and your AI, and removing Junior.">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site band">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="index.html" aria-label="Junior home">
+        <svg viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="28" height="22" rx="7" fill="#2a55f5"/><path d="M8 23 L8 29 L14 23Z" fill="#2a55f5"/><line x1="11" y1="5.5" x2="11" y2="18.5" stroke="#fff" stroke-width="1.6"/><rect x="8.5" y="8" width="5" height="7" rx="1" fill="#fff"/><line x1="19" y1="4.5" x2="19" y2="17" stroke="#fff" stroke-width="1.6"/><rect x="16.5" y="6.5" width="5" height="6.5" rx="1" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
+        Junior
+      </a>
+      <div class="links">
+        <a class="hide-sm" href="index.html#pricing">Pricing</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main" class="band">
+  <div class="wrap narrow">
+    <h1>Help and troubleshooting</h1>
+    <p class="lead">Most problems have a quick fix below. If yours doesn't, email <a href="mailto:support@juniortrader.ai">support@juniortrader.ai</a> from the address you bought Junior with.</p>
+
+    <section class="card" aria-labelledby="ask-title">
+      <h2 id="ask-title">Before you email us</h2>
+      <ul>
+        <li>Tell us the exact words Junior shows, and attach Junior's support info: in Junior, open <strong>Setup</strong> (at the top of Junior, or <strong>Setup check and support info</strong> on its license page) and choose <strong>Download support info</strong>. The zip holds no license key, AI key, journal, chats or names.</li>
+        <li>For your license key, send only its <strong>last 4 characters</strong>. Never send a full API key, a password or a card number.</li>
+        <li>We never tell anyone what to trade. Junior reflects your own rules, and so does our support.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="install">
+      <h2 id="install">Installing</h2>
+      <ul>
+        <li><strong>"Windows protected your PC":</strong> the beta installer isn't code-signed yet. Check the file first, then choose <strong>More info</strong> and <strong>Run anyway</strong>. Step by step: If Windows says "Windows protected your PC".</li>
+        <li><strong>Smart App Control</strong> (Windows Security &gt; App &amp; browser control) blocks unsigned apps with no "Run anyway" option, and Windows can't allow just one app. We don't recommend turning it off for Junior. Email us; we'll refund you, or let you know when the signed release is out.</li>
+        <li><strong>Your antivirus calls Junior a virus:</strong> new, unsigned programs sometimes get false alarms. Please don't switch your antivirus off. Compare the installer's checksum with the download page, and send us the antivirus name, the detection name and the file it names, so we can report the false alarm.</li>
+        <li><strong>Work computers</strong> may block unsigned apps entirely. Ask your IT department.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="license">
+      <h2 id="license">License and activation</h2>
+      <ul>
+        <li><strong>Lost your key?</strong> The lost key page emails every key bought with your address. Check your spam folder for "Your Junior license key".</li>
+        <li><strong>"Already in use on the most computers":</strong> a key works on 2 computers. On the old computer, open Junior's license page and choose <strong>Deactivate this computer</strong>. Old computer gone? The email from the lost key page has a link that resets your key's computers. After more than 2 swaps in 30 days, a computer you deactivated keeps counting for up to 14 days; the reset link clears that at once.</li>
+        <li><strong>We emailed you a new key:</strong> paste it on Junior's license page under <strong>Use a different key</strong>.</li>
+        <li><strong>"One more step" (your NinjaTrader account email):</strong> each license is tied to one NinjaTrader account. On Junior's license page, type the email on your NinjaTrader account (the one you use at account.ninjatrader.com), choose <strong>Send code</strong>, then type the 6-digit code from our email and choose <strong>Confirm</strong>. No email? Check spam, or press <strong>Send code</strong> again (a code works for 15 minutes). "Already confirmed on another Junior license" means another license uses that email: type the email on your own NinjaTrader account, or email us. You can change the email yourself (<strong>Change</strong>): 2 free changes in any 30 days; after that, email us.</li>
+        <li><strong>"You have had a Junior trial before":</strong> each person gets one trial, and this computer or NinjaTrader account had one. Choose <strong>Start my plan today</strong> (the full price is charged now) or <strong>Cancel and refund my $1</strong>. With no choice within 2 days, the trial is cancelled and the $1 refunded. Junior's chart and live features wait until you choose.</li>
+        <li><strong>Refused at checkout ("US cards only" or "already had a trial"):</strong> we sell Junior only to US cards for now, and the $1 trial is one per person. In both cases the purchase was refunded in full and no key was made. After a refused trial, the thank-you page lets you buy without a trial.</li>
+        <li><strong>Your card was declined:</strong> Junior keeps working for 14 days after the date you paid through (2 days if the first full charge after your trial fails). Update your card on the billing page (or with <strong>Manage billing</strong> in Junior), then choose <strong>Check now</strong> on Junior's license page.</li>
+        <li><strong>Junior says it's locked:</strong> Junior checks your license when it starts, and opens locked at once if the license isn't good then. If the license stops being good while Junior is running, Junior shows a notice and keeps running; it locks at its next start, or after 24 hours in that state, but never on a weekday between 07:00 and 16:00 US Central (it waits until 16:00). <strong>Export my journal</strong> on the license page works even while Junior is locked.</li>
+        <li><strong>No internet:</strong> each license check is good for about 14 days, plus up to 7 more days if our license server is down. Connect, then choose <strong>Check now</strong>. A VPN, firewall or proxy that blocks <span class="mono">license.juniortrader.ai</span> has the same effect as no internet.</li>
+        <li><strong>A message about the date or time:</strong> turn on "Set time automatically" and "Set time zone automatically" in Windows Settings &gt; Time &amp; language, then choose <strong>Check now</strong>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="chart">
+      <h2 id="chart">"Chart not connected"</h2>
+      <ol>
+        <li>Open <strong>Setup</strong> in Junior and press <strong>Install indicator files into NinjaTrader</strong> (or follow the import steps Setup shows, with the exact file).</li>
+        <li>In NinjaTrader, open <strong>New &gt; NinjaScript Editor</strong> and press <kbd>F5</kbd>, or restart NinjaTrader.</li>
+        <li>Add <strong>Junior_ChartBridge</strong> to a 5-minute chart that has data. Junior shows "Chart connected" within a few seconds.</li>
+      </ol>
+      <p>If NinjaTrader won't compile: NinjaTrader compiles all your scripts together, so an error in <strong>another</strong> script stops Junior's indicators too. The NinjaScript Editor's error list names the file. If Junior's indicators are installed twice (as a compiled add-on and as <span class="mono">.cs</span> files), remove one. Setup's lines "Junior indicators in NinjaTrader" and "Chart file from NinjaTrader" say what Junior sees. Full steps: Connect NinjaTrader&nbsp;8 and your AI.</p>
+    </section>
+
+    <section aria-labelledby="ai">
+      <h2 id="ai">Junior's chat doesn't answer</h2>
+      <ul>
+        <li>Open the gear next to "AI" in Junior. Check that the provider matches your key (OpenAI keys start with "sk-", Claude keys with "sk-ant-"), paste the key again and choose <strong>Test key</strong> (free: it only lists your models).</li>
+        <li>If the test fails, check that your provider account has billing set up and credit left, and that the model chosen in the same dialog is one your account can use.</li>
+        <li>Using Junior through the Claude Desktop app: quit Claude Desktop fully and open it again. The ChatGPT website isn't supported.</li>
+        <li>AI use is billed by your provider, never by us. Setting a monthly spending limit in your provider's account is a good idea.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="start">
+      <h2 id="start">Junior doesn't start or its window doesn't open</h2>
+      <ul>
+        <li>Wait 10 seconds, then use <strong>Open Junior</strong> on the Junior icon in the system tray (near the clock).</li>
+        <li><strong>"Another program is using port 8765":</strong> some other program holds Junior's address on your computer. Close it or restart the computer.</li>
+        <li><strong>"Another Windows user on this computer is already running Junior":</strong> Junior never opens another person's Junior. Normally your Junior moves to the next free address by itself (ports 8766 to 8775); if you started it with a fixed port, ask the other user to quit Junior from its tray icon.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="remove">
+      <h2 id="remove">Where your data lives, and removing Junior</h2>
+      <ul>
+        <li><strong>Your journal, alerts, chat history and chart archive</strong> are in <span class="mono">%LOCALAPPDATA%\Programs\Junior\app\junior_app\data</span> (with the default install folder), your settings in <span class="mono">junior_config.json</span> next to it, and your encrypted AI keys, license file and logs in <span class="mono">%LOCALAPPDATA%\Junior</span>. None of it is sent to us.</li>
+        <li>Before you uninstall, choose <strong>Deactivate this computer</strong> on Junior's license page to free that computer for your license. Uninstalling doesn't cancel a subscription: use the billing page.</li>
+        <li>The uninstaller asks whether to delete your journal and settings too. "Yes" deletes the folders above, except <span class="mono">%LOCALAPPDATA%\Junior\indicator_backups</span> (copies of your own earlier indicator files; older versions of Junior used <span class="mono">ninjatrader_backups</span>, which is kept too).</li>
+        <li>NinjaTrader keeps Junior's indicators until you remove them (how), and Junior's chart files in <span class="mono">Documents\NinjaTrader 8\output</span>: <span class="mono">junior_chart_bridge.csv</span>, <span class="mono">junior_chart_live.json</span>, <span class="mono">junior_executions.csv</span>, <span class="mono">junior_orders.json</span>, <span class="mono">junior_live_draw.json</span>, and Junior's <span class="mono">alerts.jsonl</span> and <span class="mono">state.json</span>. Delete them by hand if you want everything gone.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">Billing, privacy and open-source notices</h2>
+      <ul>
+        <li>Cancel, switch plans, update your card or get invoices: Manage or cancel your subscription.</li>
+        <li>A copy of the license information we hold, or its deletion: email us from the address you bought with (<a href="privacy.html">Privacy Policy</a>).</li>
+        <li>The open-source software inside Junior and its licenses are listed in <span class="mono">THIRD_PARTY_NOTICES.txt</span> in Junior's install folder.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer class="site band">
+  <div class="wrap">
+    <div class="cols">
+      <section aria-labelledby="footer-risk">
+        <h2 id="footer-risk">Risk disclosure</h2>
+        <p>Futures trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one's financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past performance is not necessarily indicative of future results.</p>
+        <p>Junior is software for charting, alerts and journaling. It does not provide investment advice or trade recommendations, and it never places orders. <a href="disclosures.html">Full risk and hypothetical-results disclosures</a></p>
+      </section>
+      <section aria-labelledby="footer-trademarks">
+        <h2 id="footer-trademarks">Trademarks</h2>
+        <p>NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC. No NinjaTrader company has any affiliation with the owner, developer, or provider of the products or services described herein, or any interest, ownership or otherwise, in any such product or service, or endorses, recommends or approves any such product or service.</p>
+      </section>
+    </div>
+    <nav aria-label="Policies and help">
+      <ul>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="refund.html">Refunds and cancellation</a></li>
+        <li><a href="disclosures.html">Risk and disclosures</a></li>
+        <li><a href="support.html">Help and troubleshooting</a></li>
+      </ul>
+    </nav>
+    <p class="copy">&copy; 2026 Flattums Ventures LLC. Questions: <a href="mailto:support@juniortrader.ai">support@juniortrader.ai</a></p>
+  </div>
+</footer>
+</body>
+</html>
